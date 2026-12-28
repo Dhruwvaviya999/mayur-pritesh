@@ -1,5 +1,6 @@
 import { type CSSProperties } from 'react';
 import { ChevronsDown, MapPin } from 'lucide-react';
+import { CoupleLogo } from '../../assets/svg/logos';
 import { Ganesh, Kalash, Lantern, Toran } from '../../assets/svg/ornaments';
 import { ArchFrame, Mandala, Rule } from '../../assets/svg/regal';
 import { wedding, type Person } from '../../data/wedding';
@@ -15,7 +16,7 @@ export function Named({ person, className = '' }: { person: Person; className?: 
   return (
     <span className={`inline-flex items-baseline justify-center gap-[0.22em] ${className}`}>
       {prefix && <span className="font-body text-[0.46em] font-semibold opacity-80">{prefix}</span>}
-      <span className="font-display">{L(person.name)}</span>
+      <span className="name-art font-display">{L(person.name)}</span>
     </span>
   );
 }
@@ -23,7 +24,8 @@ export function Named({ person, className = '' }: { person: Person; className?: 
 /**
  * The first screen of the invitation: the doorway of the wedding house. A toran over the top,
  * lanterns in the corners, and inside a carved arch everything the cover of the printed card
- * says: the invocations, the tagline, "લગ્નોત્સવ", the date and the two couples.
+ * says: the invocations, the tagline, "લગ્નોત્સવ", the date and the two couples, each under
+ * its own logo.
  */
 export function Hero() {
   const { t, L, lang, date } = useI18n();
@@ -73,6 +75,7 @@ export function Hero() {
           <div className="rise hero-couples" style={at(740)}>
             {wedding.couples.map((c) => (
               <p key={c.id} className="hero-couple">
+                <CoupleLogo id={c.id} className="hero-logo" />
                 <Named person={c.groom} className="hero-name" />
                 <Rule className="hero-with">
                   <span>{t.hero.with}</span>

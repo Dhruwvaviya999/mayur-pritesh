@@ -62,9 +62,9 @@ export function FamiliesSection() {
           {couples.map((c, i) => (
             <div key={c.id} className="tree-branch">
               <Reveal delay={i * 0.1} className="tree-couple">
-                <span className="font-display">{L(c.groom.name)}</span>
+                <span className="name-art font-display">{L(c.groom.name)}</span>
                 <Rings className="tree-rings" />
-                <span className="font-display">{L(c.bride.name)}</span>
+                <span className="name-art font-display">{L(c.bride.name)}</span>
               </Reveal>
               <span aria-hidden="true" className="tree-drop" />
               <Reveal delay={0.1 + i * 0.1} className="w-full flex-1">

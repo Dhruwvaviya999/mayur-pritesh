@@ -63,7 +63,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 12cqi 7.5cqi 9cqi;
+  padding: 12cqi 7.5cqi 6.5cqi;
   text-align: center;
 }
 .hero-ganesh {
@@ -138,7 +138,7 @@
   grid-template-columns: 1fr 1fr;
   gap: 0 5cqi;
   width: 100%;
-  margin-top: 5.5cqi;
+  margin-top: 3.6cqi;
 }
 /* the line between the two weddings */
 .hero-couples::before {
@@ -156,11 +156,18 @@
   align-items: center;
   margin: 0;
 }
+/* each couple's logo, over the names */
+.hero-logo {
+  display: block;
+  width: min(100%, 29.5cqi);
+  height: auto;
+  margin-bottom: 0.7cqi;
+  filter: drop-shadow(0 3px 5px rgba(20, 2, 6, 0.5));
+}
 .hero-name {
   font-size: clamp(1.7rem, 9.6cqi, 3rem);
   line-height: 1.42;
   color: #fff6de;
-  text-shadow: 0 2px 0 rgba(20, 2, 6, 0.6);
 }
 :lang(en) .hero-name {
   font-size: clamp(1.55rem, 8.4cqi, 2.6rem);
@@ -176,7 +183,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.4em;
-  margin-top: 5.5cqi;
+  margin-top: 3.6cqi;
   font-size: clamp(0.82rem, 3.7cqi, 1rem);
   line-height: 1.5;
   color: rgba(248, 235, 208, 0.82);
@@ -191,7 +198,7 @@
   display: inline-flex;
   flex-direction: column;
   align-items: center;
-  margin-top: clamp(10px, 2.2vh, 26px);
+  margin-top: clamp(4px, 1.2vh, 26px);
   padding: 4px 12px;
   border: 0;
   background: none;
@@ -231,6 +238,28 @@
   }
   .hero-lantern-r {
     right: calc(50% - 25rem);
+  }
+}
+/* wide screens: the two logos stand large on either side of the doorway, above the kalash */
+@media (min-width: 1024px) {
+  .hero-couples:has(> :nth-child(2):last-child) .hero-logo {
+    position: absolute;
+    bottom: calc(100% - 1rem);
+    width: 12rem;
+    margin: 0;
+  }
+  .hero-couple:first-child .hero-logo {
+    right: calc(100% + 7.5cqi + 1.25rem);
+  }
+  .hero-couple:last-child .hero-logo {
+    left: calc(100% + 7.5cqi + 1.25rem);
+  }
+  /* centred under the logos */
+  .hero-kalash-l {
+    right: calc(100% + 3.7rem);
+  }
+  .hero-kalash-r {
+    left: calc(100% + 3.7rem);
   }
 }
 
@@ -324,6 +353,9 @@
     0 0 0 3px rgba(181, 131, 42, 0.7);
 }
 .jharokha-name {
+  --name-edge: rgba(217, 169, 63, 0.85);
+  --name-shade: transparent;
+  --name-fill: linear-gradient(177deg, #d02c3a 20%, #a01a2c 55%, #6b1226 88%);
   font-size: clamp(1.45rem, 17.5cqi, 2.4rem);
   line-height: 1.45;
 }

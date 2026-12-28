@@ -134,9 +134,9 @@ export function Landing() {
           <div className="rise land-couples font-display" style={at(420)}>
             {wedding.couples.map((c) => (
               <p key={c.id} className="land-couple">
-                <span>{L(c.groom.name)}</span>
+                <span className="name-art">{L(c.groom.name)}</span>
                 <Rings className="land-rings" />
-                <span>{L(c.bride.name)}</span>
+                <span className="name-art">{L(c.bride.name)}</span>
               </p>
             ))}
           </div>

@@ -45,7 +45,7 @@ Open [`src/data/wedding.ts`](src/data/wedding.ts). Each item has the text in thr
 name: n('પૂજા', 'पूजा', 'Pooja'),   // Gujarati, Hindi, English
 ```
 
-Change all three. The weddings are the entries of `couples` (one per couple, in the card's order): add or remove an entry and every page lays itself out again. Save, and the page updates by itself while `pnpm dev` is running.
+Change all three. The weddings are the entries of `couples` (one per couple, in the card's order): add or remove an entry and every page lays itself out again. Each couple's logo on `/details` is a drawing in [`src/assets/svg/logos.tsx`](src/assets/svg/logos.tsx), matched by the couple's `id`; a couple without one simply shows no logo. Save, and the page updates by itself while `pnpm dev` is running.
 
 - Event times use 24-hour `'HH:MM'` (for example `'18:00'` is 6 PM). The site writes them out in each language.
 - Gujarati dates and times are shown with Gujarati digits (૧૨૩) automatically. Type normal digits in the data file.

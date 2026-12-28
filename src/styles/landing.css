@@ -108,7 +108,8 @@
   font-size: clamp(1.5rem, min(7.6vw, 4.7vh), 2.5rem);
   line-height: 1.5;
   color: var(--color-cream);
-  text-shadow: 0 2px 0 rgba(20, 2, 6, 0.55);
+  /* a warmer pearl: the dusk over this page greys the lightest tones */
+  --name-fill: linear-gradient(177deg, #ffeebb 18%, #f9da8a 48%, #ecc15c 84%);
 }
 :lang(en) .land-couples {
   font-size: clamp(1.4rem, min(7vw, 4.4vh), 2.3rem);
