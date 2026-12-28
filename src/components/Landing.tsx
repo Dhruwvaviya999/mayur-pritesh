@@ -18,7 +18,7 @@ import { Petals } from './Petals';
 export const HONORIFIC = /^\s*(?:શ્રી|श्री|(?:shri|shree|sri|smt|mr|mrs|ms|dr)(?:\.|\s|$))/i;
 
 /** From the tap until the light spreads over the screen: the flame catches and the courtyard brightens. */
-const LIGHT_MS = 1650;
+const LIGHT_MS = 700;
 
 const at = (ms: number) => ({ '--d': `${ms}ms` }) as CSSProperties;
 
@@ -181,7 +181,7 @@ export function Landing() {
       {/* the dusk: lifts when the lamp is lit */}
       <div aria-hidden="true" className="land-dim" />
 
-      {lit && <Petals count={28} duration={2400} />}
+      {lit && <Petals count={28} duration={1700} />}
     </main>
   );
 }

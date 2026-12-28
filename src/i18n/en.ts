@@ -108,7 +108,7 @@ export const en: Dict = {
     whatsappText: 'Jai Shri Krishna 🙏',
   },
   footer: {
-    madeBy: (name) => `Made with love by ${name}`,
+    madeBy: (name) => `Made with ♥\uFE0E by ${name}`,
     backToCard: 'Back to the card',
     shower: 'Shower the couples with flowers',
   },

@@ -15,7 +15,7 @@ const CREDIT_MS = 700;
 export type GoOptions = {
   /** Where the light starts from, in viewport pixels (the lamp's flame). Defaults to the centre. */
   origin?: { x: number; y: number };
-  /** Show "Made with love by …" under the words, like the title card of a film. */
+  /** Show "Made with ♥ by …" under the words, like the title card of a film. */
   credit?: boolean;
 };
 

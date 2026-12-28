@@ -115,7 +115,7 @@ export const hi: Dict = {
     whatsappText: 'जय श्री कृष्ण 🙏',
   },
   footer: {
-    madeBy: (name) => `स्नेह से बनाया: ${name}`,
+    madeBy: (name) => `${name} ने ♥\uFE0E से बनाया`,
     backToCard: 'कंकोत्री पर वापस',
     shower: 'नवदंपति पर फूल बरसाएँ',
   },

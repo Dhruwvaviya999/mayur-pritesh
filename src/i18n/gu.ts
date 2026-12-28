@@ -115,7 +115,7 @@ export const gu: Dict = {
     whatsappText: 'જય શ્રી કૃષ્ણ 🙏',
   },
   footer: {
-    madeBy: (name) => `સ્નેહથી બનાવનાર: ${name}`,
+    madeBy: (name) => `${name}ે ♥\uFE0E થી બનાવ્યું`,
     backToCard: 'કંકોતરી પર પાછા',
     shower: 'નવદંપતી પર ફૂલ વરસાવો',
   },
