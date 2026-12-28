@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { wedding } from '../data/wedding';
 import { useI18n } from '../i18n';
 
@@ -13,15 +13,16 @@ function parts(ms: number) {
 }
 
 /**
- * Live countdown to the Hast Melap: four quiet numerals between two gold hairlines.
- * Becomes a welcome on the day and a thank-you afterwards.
+ * Live countdown to the Hast Melap, on a dark band: four mirror-work discs (a gold ring with a
+ * stitched ring inside) holding the days, hours, minutes and seconds. Becomes a welcome on the
+ * day and a thank-you afterwards.
  */
 export function Countdown({ className = '' }: { className?: string }) {
   const { t, num, lang } = useI18n();
   const target = new Date(wedding.countdownTarget).getTime();
   const ends = new Date(wedding.celebrationEnds).getTime();
   const [now, setNow] = useState(() => Date.now());
-  const en = lang === 'en';
+  const title = `font-display text-gold-soft ${lang === 'en' ? 'text-[1.5rem] italic leading-[1.3]' : 'text-[clamp(1.35rem,5.6vw,1.8rem)] leading-[1.6]'}`;
 
   useEffect(() => {
     const id = window.setInterval(() => setNow(Date.now()), 1000);
@@ -31,19 +32,14 @@ export function Countdown({ className = '' }: { className?: string }) {
   if (now >= ends) {
     return (
       <div className={`mx-auto max-w-md text-center ${className}`} role="status">
-        <p className={`text-rosewine ${en ? 'font-latin text-[1.6rem] font-medium leading-[1.35]' : 'font-display text-[clamp(1.4rem,5vw,1.8rem)] leading-[1.7]'}`}>
-          {t.hero.thankYouTitle}
-        </p>
-        <p className={`mt-2 text-ink/75 ${en ? 'font-latin text-[1.15rem] italic leading-[1.5]' : 'font-body leading-[1.8]'}`}>{t.hero.thankYouText}</p>
+        <p className={title}>{t.hero.thankYouTitle}</p>
+        <p className="mt-2 text-cream/80">{t.hero.thankYouText}</p>
       </div>
     );
   }
   if (now >= target) {
     return (
-      <p
-        className={`text-center text-rosewine ${en ? 'font-latin text-[1.6rem] font-medium leading-[1.35]' : 'font-display text-[clamp(1.4rem,5vw,1.8rem)] leading-[1.7]'} ${className}`}
-        role="status"
-      >
+      <p className={`text-center ${title} ${className}`} role="status">
         {t.hero.todayTitle}
       </p>
     );
@@ -59,32 +55,17 @@ export function Countdown({ className = '' }: { className?: string }) {
   const label = `${t.hero.countdownTitle}: ${units.map(([v, l]) => `${num(v)} ${l}`).join(', ')}`;
 
   return (
-    <div className={`mx-auto w-full max-w-[24rem] text-center ${className}`}>
-      <p className={`text-rosewine ${en ? 'font-latin text-[1.2rem] italic leading-[1.4]' : 'font-display text-[1.02rem] leading-[1.7]'}`}>
-        {t.hero.countdownTitle}
-      </p>
-      <span aria-hidden="true" className="mt-3 block h-px bg-gradient-to-r from-transparent via-gold/60 to-transparent" />
+    <div className={`mx-auto w-full max-w-[27rem] text-center ${className}`}>
+      <p className={title}>{t.hero.countdownTitle}</p>
       {/* role=timer is not announced on every tick; the label gives screen readers the whole value. */}
-      <div role="timer" aria-label={label} className="flex items-start justify-center py-3">
-        {units.map(([value, unit], i) => (
-          <Fragment key={unit}>
-            {i > 0 && <span aria-hidden="true" className="mt-[1.15rem] block size-1 shrink-0 rotate-45 bg-gold/80 sm:mt-[1.3rem]" />}
-            <div aria-hidden="true" className="flex min-w-0 flex-1 flex-col items-center">
-              <span
-                className={`tick-num text-forest ${
-                  lang === 'gu'
-                    ? 'font-display text-[clamp(1.75rem,7.6vw,2.3rem)] leading-[1.45]'
-                    : 'font-latin text-[clamp(2rem,8.6vw,2.6rem)] font-medium leading-[1.25]'
-                }`}
-              >
-                {num(String(value).padStart(2, '0'))}
-              </span>
-              <span className={`text-rosewine/85 ${en ? 'caps-spaced font-ui text-[10px]' : 'font-ui text-[12px]'}`}>{unit}</span>
-            </div>
-          </Fragment>
+      <div role="timer" aria-label={label} className="mt-4 grid grid-cols-4 gap-2.5 sm:gap-4">
+        {units.map(([value, unit]) => (
+          <div key={unit} aria-hidden="true" className="dial">
+            <span className="dial-num font-display">{num(String(value).padStart(2, '0'))}</span>
+            <span className="dial-unit">{unit}</span>
+          </div>
         ))}
       </div>
-      <span aria-hidden="true" className="block h-px bg-gradient-to-r from-transparent via-gold/60 to-transparent" />
     </div>
   );
 }

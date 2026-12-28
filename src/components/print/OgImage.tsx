@@ -1,86 +1,53 @@
-import { LotusArt } from '../../assets/svg/botanicals';
-import washMint from '../../assets/wash/wash-mint.webp';
-import washSage from '../../assets/wash/wash-sage.webp';
+import { Ganesh, Kalash, Lantern } from '../../assets/svg/ornaments';
+import { Mandala, Rings } from '../../assets/svg/regal';
 import { wedding } from '../../data/wedding';
 import { useI18n } from '../../i18n';
-import { COUPLE_CAPTIONS, CoupleMark } from '../CoupleMark';
-import { Garland } from './Garland';
-import { dateParts, weekdayOf } from './Sheet';
+import { ToranStrip } from './Sheet';
 
 /**
  * 1200 × 630 link-preview image (WhatsApp, Facebook, X), captured from #og by scripts/build-og.ts.
- * The essentials sit in the middle 630 px, so a square crop still shows names and date.
+ * The essentials sit in the middle 630 px, so a square crop still shows the names and the date.
  */
 export function OgImage() {
-  const { t, L, lang } = useI18n();
-  const many = wedding.couples.length > 1;
+  const { L, lang, date } = useI18n();
+  const en = lang === 'en';
   const hall = wedding.venues.hall;
-  const [d, m, y] = dateParts(wedding.weddingDate);
-  const weekday = weekdayOf(wedding.weddingDate, t.common.weekdays);
 
   return (
-    <div
-      id="og"
-      className="pp-og relative h-[630px] w-[1200px] overflow-hidden bg-ivory text-center"
-      style={{
-        backgroundImage: `url(${washMint}), url(${washSage}), url(${washSage})`,
-        backgroundRepeat: 'no-repeat',
-        backgroundPosition: '-260px -300px, 760px 120px, 330px 380px',
-        backgroundSize: '820px, 760px, 560px',
-        // 1cqi = 12px, so the page-sized artwork (garland) can be reused here.
-        containerType: 'size',
-      }}
-    >
-      {/* thin gold double frame */}
-      <div className="pointer-events-none absolute inset-[18px] border border-gold/85" aria-hidden="true" />
-      <div className="pointer-events-none absolute inset-[25px] border border-gold/45" aria-hidden="true" />
-
+    <div id="og" className="pp-og band-wine relative h-[630px] w-[1200px] overflow-hidden text-center">
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-        <Garland
-          w={27}
-          className="left-[30px] top-0"
-          strands={[
-            { x: 2, beads: 20 },
-            { x: 18, beads: 29 },
-            { x: 34, beads: 14, bell: false },
-            { x: 50, beads: 23 },
-            { x: 66, beads: 10, bell: false },
-          ]}
-        />
-        <LotusArt className="absolute -bottom-[10px] right-[18px] w-[330px]" />
+        <Mandala className="absolute left-1/2 top-[54%] w-[940px] -translate-x-1/2 -translate-y-1/2 text-gold/20" />
+        <ToranStrip tiles={18} className="absolute inset-x-0 top-0" />
+        <div className="absolute inset-x-[22px] bottom-[22px] top-[66px] rounded-b-[18px] border-x border-b border-gold/60" />
+        <span className="absolute left-[112px] top-[104px] block h-[170px] w-[52px]">
+          <Lantern still className="relative size-full" />
+        </span>
+        <span className="absolute right-[112px] top-[104px] block h-[150px] w-[46px]">
+          <Lantern still className="relative size-full" />
+        </span>
+        <Kalash className="absolute bottom-[34px] left-[70px] h-[170px] w-auto" />
+        <Kalash className="absolute bottom-[34px] right-[70px] h-[170px] w-auto" />
       </div>
 
-      <div className="absolute inset-y-0 left-1/2 flex w-[640px] -translate-x-1/2 flex-col items-center justify-center">
-        <CoupleMark className={many ? 'h-[124px] w-auto' : 'h-[150px] w-auto'} />
-        <p className={`font-display leading-[1.7] text-rosewine ${many ? 'text-[28px]' : 'mt-1 text-[34px]'}`}>{L(wedding.invitation.heading)}</p>
-        {wedding.couples.map((c) => (
-          <p key={c.id} className={`flex items-baseline gap-4 font-display font-semibold text-forest ${many ? 'text-[42px] leading-[1.45]' : 'text-[60px] leading-[1.6]'}`}>
-            {L(c.groom.name)}
-            <span className={`font-script font-normal text-gold ${many ? 'text-[36px]' : 'text-[48px]'}`}>&amp;</span>
-            {L(c.bride.name)}
-          </p>
-        ))}
-        {lang !== 'en' && (
-          <p lang="en" className={`pp-caps pp-caps-c text-rosewine ${many ? 'text-[16px]' : 'text-[25px]'}`}>
-            {COUPLE_CAPTIONS.map((c) => `${c.groom} & ${c.bride}`).join('  ·  ')}
-          </p>
-        )}
-        <div className="mt-3 flex items-center gap-3" aria-hidden="true">
-          <span className="h-px w-24 bg-linear-to-r from-transparent to-gold" />
-          <span className="size-2 rotate-45 bg-gold" />
-          <span className="h-px w-24 bg-linear-to-l from-transparent to-gold" />
+      <div className="absolute inset-x-0 bottom-0 top-[60px] mx-auto flex w-[760px] flex-col items-center justify-center">
+        <Ganesh className="size-[72px] text-gold" accent="#f3dc9b" />
+        <h1 className={`font-display ${en ? 'text-[118px] italic leading-[1.12]' : 'text-[136px] leading-[1.2]'}`}>
+          <span className="foil">{L(wedding.invitation.heading)}</span>
+        </h1>
+        <div className={`flex items-center gap-[30px] font-display text-[#fff6de] ${en ? 'text-[46px] leading-[1.3]' : 'text-[52px] leading-[1.45]'}`}>
+          {wedding.couples.map((c, i) => (
+            <p key={c.id} className="flex items-center gap-[14px]">
+              {i > 0 && <span className="mr-[16px] block h-[52px] w-px bg-gold/70" aria-hidden="true" />}
+              {L(c.groom.name)}
+              <Rings className="h-auto w-[46px] text-marigold" />
+              {L(c.bride.name)}
+            </p>
+          ))}
         </div>
-        <p lang="en" className={`font-latin font-medium ${many ? 'mt-2 text-[38px]' : 'mt-3 text-[46px]'} leading-[1.2] tracking-[0.12em] text-rosewine`}>
-          {d}
-          <span className="mx-3 text-gold">·</span>
-          {m}
-          <span className="mx-3 text-gold">·</span>
-          {y}
+        <p className="pp-plaque mt-[16px] text-[30px] font-semibold leading-[1.6] text-gold-soft">{date(wedding.weddingDate, en ? 'long' : 'card')}</p>
+        <p className="mt-[12px] text-[24px] leading-[1.6] text-cream/85">
+          {L(hall.name)}, {L(wedding.venueTown)}
         </p>
-        <p className="mt-2 font-display text-[23px] leading-[1.7] text-forest">
-          {weekday} · {L(hall.name)}
-        </p>
-        <p className="font-display text-[18px] leading-[1.7] text-ink/65">{L(hall.short)}</p>
       </div>
     </div>
   );

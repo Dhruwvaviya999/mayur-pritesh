@@ -1,8 +1,6 @@
-import { useEffect, useMemo, useState, type CSSProperties } from 'react';
-import { useReducedMotion } from 'motion/react';
-import { PetalShape } from '../assets/svg/botanicals';
+import { useEffect, useMemo, useState } from 'react';
 
-const COLORS = ['#F2A007', '#F7B32B', '#E2601A', '#F2A007', '#FFC94D', '#E9B7B0'];
+const COLORS = ['#F5A623', '#F7B32B', '#E4701E', '#F5A623', '#FFC94D', '#B3202C'];
 
 /** Seeded random, so the shower looks the same each time and renders without layout thrash. */
 function rng(seed: number) {
@@ -38,7 +36,7 @@ export function Petals({ count = 30, duration = 2600 }: { count?: number; durati
 
   if (done) return null;
   return (
-    <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-30 overflow-hidden">
+    <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-[55] overflow-hidden">
       {petals.map((p) => (
         <span
           key={p.id}
@@ -55,60 +53,6 @@ export function Petals({ count = 30, duration = 2600 }: { count?: number; durati
             ['--spin' as string]: `${p.spin}deg`,
           }}
         />
-      ))}
-    </div>
-  );
-}
-
-/**
- * A continuous, sparse drift of rose petals over the whole viewport (the watercolour theme's
- * ambient layer). Transform and opacity only; nothing here takes pointer events. Petals start
- * at staggered points of their fall (negative delays), and the layer fades in, so it never
- * begins with a burst. Renders nothing for people who prefer reduced motion.
- * `fixed` (default) covers the viewport; `fixed={false}` fills the nearest positioned ancestor.
- */
-export function FloatingPetals({ count = 12, fixed = true, className = '' }: { count?: number; fixed?: boolean; className?: string }) {
-  const reduce = useReducedMotion();
-  const petals = useMemo(() => {
-    const r = rng(11);
-    return Array.from({ length: count }, (_, i) => {
-      const dur = 15 + r() * 11;
-      return {
-        id: i,
-        // Spread evenly across the width, with a little jitter.
-        left: ((i + 0.15 + r() * 0.7) / count) * 100,
-        size: 10 + r() * 9,
-        dur,
-        delay: -r() * dur,
-        drift: (r() - 0.5) * 170,
-        flutter: 2.6 + r() * 2.2,
-        tone: i % 3,
-        turn: Math.round(r() * 360),
-      };
-    });
-  }, [count]);
-
-  if (reduce) return null;
-  return (
-    <div aria-hidden="true" className={`petal-layer pointer-events-none ${fixed ? 'fixed' : 'absolute'} inset-0 overflow-hidden ${className}`}>
-      {petals.map((p) => (
-        <span
-          key={p.id}
-          className="absolute top-0 block"
-          style={
-            {
-              left: `${p.left}%`,
-              width: p.size,
-              height: p.size * 0.7,
-              animation: `petal-drift ${p.dur}s linear ${p.delay}s infinite`,
-              '--drift': `${p.drift}px`,
-            } as CSSProperties
-          }
-        >
-          <span className="petal-flutter block size-full" style={{ animationDuration: `${p.flutter}s`, rotate: `${p.turn}deg` }}>
-            <PetalShape tone={p.tone} className="block size-full" />
-          </span>
-        </span>
       ))}
     </div>
   );

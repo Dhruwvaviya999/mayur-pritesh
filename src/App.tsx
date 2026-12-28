@@ -9,8 +9,8 @@ import { DetailsPage, InviteLinkPage, PrintPage } from './routes';
 
 function PageFallback() {
   return (
-    <div className="wash-a grid min-h-[100dvh] place-items-center bg-ivory text-gold-deep" role="status">
-      <span lang="gu" className="font-display text-xl">॥ શ્રી ગણેશાય નમઃ ॥</span>
+    <div className="band-night grid min-h-[100dvh] place-items-center text-gold-soft" role="status">
+      <span lang="gu" className="text-xl">॥ શ્રી ગણેશાય નમઃ ॥</span>
     </div>
   );
 }

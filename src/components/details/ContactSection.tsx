@@ -1,63 +1,46 @@
-import { Fragment } from 'react';
-import { Phone } from 'lucide-react';
-import { GoldRule, LotusArt } from '../../assets/svg/botanicals';
-import { Ganesh } from '../../assets/svg/ornaments';
+import { MapPin, MessageCircle, Phone } from 'lucide-react';
+import { Rule } from '../../assets/svg/regal';
 import { wedding } from '../../data/wedding';
 import { useI18n } from '../../i18n';
-import { prettyPhone } from '../../lib/share';
-import { FadeIn, SectionHeading } from './common';
+import { prettyPhone, toWhatsappNumber, whatsappUrl } from '../../lib/share';
+import { Band, Reveal, SectionTitle } from './common';
 
-/** "નિમંત્રક": the inviter, set like the card's closing block, with tap-to-call numbers. */
+/** "નિમંત્રક": who invites, their address, and one tap to call or to write on WhatsApp. */
 export function ContactSection() {
-  const { t, L } = useI18n();
-  const { inviter } = wedding;
-
+  const { t, L, num } = useI18n();
+  const { names, address, phones } = wedding.inviter;
   return (
-    <section id="contact" aria-labelledby="contact-title" className="wash-b fade-t fade-b section-pad overflow-hidden py-16 sm:py-20 md:py-24">
-      {/* a quiet lotus beside the text on wide screens */}
-      <LotusArt
-        ring
-        className="pointer-events-none absolute bottom-0 right-[max(-2rem,calc(50%-44rem))] hidden h-[26rem] w-auto opacity-80 lg:block"
-      />
-      <SectionHeading id="contact" title={t.contact.heading} subtitle={t.contact.subheading} />
-
-      <FadeIn className="mx-auto max-w-[42rem] text-center">
-        <Ganesh className="mx-auto size-12 text-gold-deep" />
-        {inviter.names.map((name, i) => (
-          <p
-            key={name.en}
-            className={`font-display leading-(--lh-display) text-forest text-balance ${i === 0 ? 'mt-4 text-[clamp(1.4rem,5vw,1.85rem)]' : 'text-[clamp(1.15rem,4.4vw,1.45rem)]'}`}
-          >
-            {L(name)}
-          </p>
-        ))}
-        <address className="mx-auto mt-1 max-w-[24rem] font-body not-italic leading-(--lh-body) text-ink/75 text-pretty">{L(inviter.address)}</address>
-
-        <GoldRule className="my-8" />
-
-        <ul className="flex flex-col items-center gap-1 sm:flex-row sm:justify-center sm:gap-8">
-          {inviter.phones.map((p, i) => (
-            <Fragment key={p}>
-              {i > 0 && <li aria-hidden="true" className="q-sep hidden sm:inline-block" />}
-              <li>
-                <a
-                  href={`tel:+91${p}`}
-                  aria-label={t.contact.call(prettyPhone(p))}
-                  className="group inline-flex min-h-12 items-center gap-3 px-2 text-rosewine"
-                >
-                  <Phone aria-hidden="true" className="size-4 text-gold-deep" />
-                  <span
-                    lang="en"
-                    className="font-latin text-[1.7rem] font-medium leading-none tracking-[0.06em] lining-nums tabular-nums underline decoration-gold/45 decoration-1 underline-offset-[7px] group-hover:text-forest group-hover:decoration-gold"
-                  >
-                    {prettyPhone(p)}
-                  </span>
-                </a>
-              </li>
-            </Fragment>
+    <Band id="contact" tone="paper" from="wine">
+      <SectionTitle id="contact" tone="paper" title={t.contact.heading} subtitle={t.contact.subheading} />
+      <Reveal className="contact-card">
+        <ul className="space-y-0.5">
+          {names.map((name) => (
+            <li key={name.en} className="text-balance font-display text-[clamp(1.3rem,5.4vw,1.75rem)] leading-[1.55] text-maroon">
+              {L(name)}
+            </li>
           ))}
         </ul>
-      </FadeIn>
-    </section>
+        <Rule className="mx-auto my-4 w-40 text-gold-deep" />
+        <p className="mx-auto flex max-w-[26rem] items-start justify-center gap-2 text-pretty">
+          <MapPin aria-hidden="true" className="mt-[0.3em] size-[1.1em] shrink-0 text-kumkum" strokeWidth={1.8} />
+          <span>{L(address)}</span>
+        </p>
+        {phones.map((phone) => {
+          const full = toWhatsappNumber(phone);
+          return (
+            <div key={phone} className="mt-6 flex flex-wrap justify-center gap-2.5">
+              <a className="btn btn-wine" href={`tel:+${full}`}>
+                <Phone aria-hidden="true" className="size-[1.1em]" strokeWidth={1.8} />
+                {t.contact.call(num(prettyPhone(phone)))}
+              </a>
+              <a className="btn btn-ink" href={whatsappUrl(t.contact.whatsappText, full)} target="_blank" rel="noopener noreferrer">
+                <MessageCircle aria-hidden="true" className="size-[1.1em]" strokeWidth={1.8} />
+                {t.contact.whatsapp}
+              </a>
+            </div>
+          );
+        })}
+      </Reveal>
+    </Band>
   );
 }

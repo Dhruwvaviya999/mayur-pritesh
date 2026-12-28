@@ -1,7 +1,7 @@
 import { useEffect, useId, useMemo, useState, type FormEvent } from 'react';
 import { Check, Copy, ExternalLink, Link2, MessageCircle, Trash2 } from 'lucide-react';
-import { GoldRule } from '../assets/svg/botanicals';
-import { AbhlaDivider, Ganesh } from '../assets/svg/ornaments';
+import { AbhlaDivider, Ganesh, Toran } from '../assets/svg/ornaments';
+import { Jhalar } from '../assets/svg/regal';
 import { LanguageSwitch } from '../components/LanguageSwitch';
 import { wedding, type Lang } from '../data/wedding';
 import { LANGS, dicts, makeFormat, useI18n } from '../i18n';
@@ -130,23 +130,27 @@ export default function InviteLinkPage() {
   }
 
   const field =
-    'w-full rounded-xl border border-gold/60 bg-white/80 px-4 py-3 text-base text-ink shadow-inner outline-none transition focus:border-rosewine focus:ring-2 focus:ring-rosewine/25';
-  const label = 'mb-1.5 block font-ui text-sm font-semibold text-rosewine';
+    'w-full rounded-xl border border-gold-deep/45 bg-white px-4 py-3 text-base text-ink outline-none transition focus:border-kumkum focus:ring-2 focus:ring-kumkum/25';
+  const label = 'mb-1.5 block text-[0.95em] font-semibold text-maroon';
 
   return (
-    <div className="wash-a min-h-dvh bg-ivory text-ink">
-      <header className="relative pb-12 pt-14 text-center">
-        <div className="absolute right-3 top-3 z-20 sm:right-5 sm:top-4">
-          <LanguageSwitch />
+    <div className="min-h-dvh">
+      <header className="band-wine relative pb-10 pt-[calc(var(--safe-t)+76px)] text-center">
+        <div aria-hidden="true" className="absolute inset-x-0 top-[var(--safe-t)]">
+          <Toran className="block" />
         </div>
-        <Ganesh className="mx-auto mt-4 size-14 text-gold-deep" accent="#C79A3B" />
-        <h1 className="mt-3 px-4 font-display text-3xl leading-[1.5] text-forest sm:text-4xl">{t.inviteLink.title}</h1>
-        <GoldRule className="my-3" />
-        <p className="mx-auto max-w-md px-6 text-ink/75">{t.inviteLink.intro}</p>
+        <Ganesh className="mx-auto size-16 text-gold" accent="#f3dc9b" />
+        <h1 className="mt-1 px-4 !font-body !font-semibold text-[clamp(1.7rem,7vw,2.5rem)]">
+          <span className="foil">{t.inviteLink.title}</span>
+        </h1>
+        <p className="mx-auto mb-5 mt-1 max-w-md px-6 text-cream/80">{t.inviteLink.intro}</p>
+        <LanguageSwitch />
       </header>
 
-      <main className="mx-auto max-w-xl px-4 pb-16">
-        <form onSubmit={onSend} className="relative rounded-3xl border border-gold/50 bg-ivory/90 p-5 shadow-[0_24px_48px_-30px_rgba(31,74,61,.35)] sm:p-7" noValidate>
+      <main className="band-paper relative px-4 pb-16 pt-16">
+        <Jhalar from="wine" />
+        <div className="mx-auto max-w-xl">
+        <form onSubmit={onSend} className="relative rounded-3xl border border-paper-3 bg-[#fffaf0] p-5 shadow-[0_30px_46px_-36px_rgba(74,13,26,.85)] sm:p-7" noValidate>
           <div>
             <label htmlFor={`${ids}-name`} className={label}>
               {t.inviteLink.guestName}
@@ -166,7 +170,7 @@ export default function InviteLinkPage() {
               }}
             />
             {error && !guest && (
-              <p id={`${ids}-err`} role="alert" className="mt-1.5 text-sm text-rosewine">
+              <p id={`${ids}-err`} role="alert" className="mt-1.5 text-[0.92em] text-kumkum">
                 {t.inviteLink.needName}
               </p>
             )}
@@ -178,8 +182,8 @@ export default function InviteLinkPage() {
               {LANGS.map((l) => (
                 <label
                   key={l}
-                  className={`flex min-h-11 cursor-pointer items-center justify-center rounded-xl border px-2 py-2 text-center transition has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-rosewine/40 ${
-                    guestLang === l ? 'border-rosewine bg-rosewine text-ivory' : 'border-gold/60 bg-white/70 text-rosewine hover:border-rosewine/60'
+                  className={`flex min-h-11 cursor-pointer items-center justify-center rounded-xl border px-2 py-2 text-center transition has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-kumkum/40 ${
+                    guestLang === l ? 'border-maroon bg-maroon text-gold-soft' : 'border-gold-deep/45 bg-white text-maroon hover:border-maroon/60'
                   }`}
                 >
                   <input type="radio" name="guest-lang" value={l} checked={guestLang === l} onChange={() => setGuestLang(l)} className="sr-only" />
@@ -187,7 +191,7 @@ export default function InviteLinkPage() {
                 </label>
               ))}
             </div>
-            <p className="mt-1.5 text-sm text-ink/70">{t.inviteLink.linkLanguage(t.inviteLink.langNames[guestLang])}</p>
+            <p className="mt-1.5 text-[0.92em] text-ink-soft">{t.inviteLink.linkLanguage(t.inviteLink.langNames[guestLang])}</p>
           </fieldset>
 
           <div className="mt-5">
@@ -215,18 +219,18 @@ export default function InviteLinkPage() {
             <output
               htmlFor={`${ids}-name`}
               lang="en"
-              className="block break-all rounded-xl border border-dashed border-gold bg-blush/40 px-4 py-3 font-[Hind] text-sm text-rosewine"
+              className="block break-all rounded-xl border border-dashed border-gold-deep/70 bg-paper px-4 py-3 text-[0.95rem] text-maroon"
             >
               {readable(link)}
             </output>
           </div>
 
           <div className="mt-5 grid gap-3 sm:grid-cols-2">
-            <button type="submit" className="btn-maroon w-full justify-center">
+            <button type="submit" className="btn btn-wine w-full">
               <MessageCircle aria-hidden="true" className="size-5" />
               {t.inviteLink.sendWhatsApp}
             </button>
-            <button type="button" onClick={() => void onCopy()} className="btn-ghost w-full justify-center" aria-live="polite">
+            <button type="button" onClick={() => void onCopy()} className="btn btn-ink w-full" aria-live="polite">
               {copied ? <Check aria-hidden="true" className="size-5" /> : <Copy aria-hidden="true" className="size-5" />}
               {copied ? t.inviteLink.copied : t.inviteLink.copy}
             </button>
@@ -235,14 +239,14 @@ export default function InviteLinkPage() {
             href={previewHref}
             target="_blank"
             rel="noopener"
-            className="mt-3 flex min-h-11 items-center justify-center gap-2 font-ui text-sm font-semibold text-forest underline-offset-4 hover:underline"
+            className="mt-3 flex min-h-11 items-center justify-center gap-2 text-[0.95em] font-semibold text-gold-deep underline-offset-4 hover:underline"
           >
             <ExternalLink aria-hidden="true" className="size-4" />
             {t.inviteLink.preview}
           </a>
 
-          <details className="mt-4 rounded-xl bg-white/50 px-4 py-2 text-sm">
-            <summary className="min-h-11 cursor-pointer py-2.5 font-ui font-semibold text-rosewine">{t.inviteLink.messagePreview}</summary>
+          <details className="mt-4 rounded-xl bg-paper px-4 py-2 text-[0.95em]">
+            <summary className="min-h-11 cursor-pointer py-2.5 font-semibold text-maroon">{t.inviteLink.messagePreview}</summary>
             <pre lang={guestLang} className="whitespace-pre-wrap pb-2 font-[inherit] text-ink/85 [overflow-wrap:anywhere]">
               {message}
             </pre>
@@ -252,20 +256,20 @@ export default function InviteLinkPage() {
         {recent.length > 0 && (
           <section className="mt-8" aria-labelledby={`${ids}-recent`}>
             <div className="flex items-center justify-between gap-3">
-              <h2 id={`${ids}-recent`} className="font-display text-xl leading-[1.6] text-rosewine">
-                {t.inviteLink.recent} <span className="font-ui text-base text-ink/60">({recent.length})</span>
+              <h2 id={`${ids}-recent`} className="font-display text-xl leading-[1.6] text-maroon">
+                {t.inviteLink.recent} <span className="font-body text-base text-ink-soft">({recent.length})</span>
               </h2>
-              <button type="button" onClick={clearRecent} className="inline-flex min-h-11 items-center gap-1.5 px-2 font-ui text-sm text-ink/70 hover:text-rosewine">
+              <button type="button" onClick={clearRecent} className="inline-flex min-h-11 items-center gap-1.5 px-2 text-[0.92em] text-ink-soft hover:text-kumkum">
                 <Trash2 aria-hidden="true" className="size-4" />
                 {t.inviteLink.clearRecent}
               </button>
             </div>
-            <ul className="mt-2 divide-y divide-gold/30 rounded-2xl border border-gold/40 bg-cream/80">
+            <ul className="mt-2 divide-y divide-paper-3 rounded-2xl border border-paper-3 bg-[#fffaf0]">
               {recent.map((r) => (
                 <li key={r.link} className="flex items-center justify-between gap-3 px-4 py-2.5">
                   <span className="min-w-0">
                     <span className="block truncate text-ink">{r.name}</span>
-                    <span className="text-xs text-ink/60">{t.inviteLink.langNames[r.lang]}</span>
+                    <span className="text-[0.85em] text-ink-soft">{t.inviteLink.langNames[r.lang]}</span>
                   </span>
                   <button
                     type="button"
@@ -274,7 +278,7 @@ export default function InviteLinkPage() {
                       setGuestLang(r.lang);
                       window.scrollTo({ top: 0, behavior: 'smooth' });
                     }}
-                    className="min-h-11 shrink-0 rounded-full px-3 font-ui text-sm font-semibold text-forest hover:bg-sage-soft/70"
+                    className="min-h-11 shrink-0 rounded-full px-3 text-[0.95em] font-semibold text-maroon hover:bg-paper-2"
                   >
                     {t.inviteLink.reuse}
                   </button>
@@ -284,7 +288,8 @@ export default function InviteLinkPage() {
           </section>
         )}
 
-        <p className="mt-8 text-center text-sm text-ink/60">{t.inviteLink.hint}</p>
+        <p className="mt-8 text-center text-[0.9em] text-ink-soft">{t.inviteLink.hint}</p>
+        </div>
       </main>
     </div>
   );

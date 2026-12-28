@@ -1,66 +1,57 @@
-import { useState } from 'react';
-import { ChevronDown } from 'lucide-react';
+import { Rule } from '../../assets/svg/regal';
 import { wedding } from '../../data/wedding';
 import { useI18n } from '../../i18n';
-import { DevMissing, FadeIn, Hairline, SectionHeading } from './common';
-
-/** On phones, how many couples show before "show all". */
-const PREVIEW = 5;
+import { Band, DevMissing, Reveal, SectionTitle, WIDE_COL } from './common';
 
 /**
- * "લિ. સ્નેહાધિન" and "લિ. સ્વાગતોત્સુક": the family as the card lists it. Each couple is one
- * entry (he, then she beneath), in two balanced columns from md up, read down then across so the
- * card's order holds. On phones it is one column and the tail folds away. The young welcomers
- * follow as a centred run of names, closed by the card's own line. Hidden while empty.
+ * "લિ. સ્નેહાધિન": the family's couples, he and she together on one tile, in the card's order;
+ * then "લિ. સ્વાગતોત્સુક", the young ones who welcome the guests, and the card's closing line.
  */
 export function FamilyListSection() {
   const { t, L, num } = useI18n();
-  const [all, setAll] = useState(false);
-  const { hosts, welcomers, familyClosing } = wedding;
-  if (hosts.length === 0 && welcomers.length === 0 && !import.meta.env.DEV) return null;
-  const long = hosts.length > PREVIEW;
-  const nameClass = 'font-display text-[clamp(1.02rem,3.9vw,1.16rem)] leading-(--lh-display) text-forest text-balance';
-
+  const { hosts, welcomers } = wedding;
+  if (hosts.length + welcomers.length === 0 && !import.meta.env.DEV) return null;
   return (
-    <section id="family" aria-labelledby="family-title" className="wash-c fade-t fade-b section-pad py-16 sm:py-20 md:py-24">
-      <SectionHeading id="family" title={t.familyList.heading} subtitle={t.familyList.subheading} />
-      {hosts.length === 0 && welcomers.length === 0 ? (
+    <Band id="family" tone="paper" from="night">
+      <SectionTitle id="family" tone="paper" title={t.familyList.heading} subtitle={t.familyList.subheading} />
+      {hosts.length === 0 ? (
         <DevMissing what={t.familyList.heading} />
       ) : (
-        <FadeIn className="mx-auto max-w-[56rem] text-center">
-          <ul id="family-list" className="md:columns-2 md:gap-x-14 md:[column-rule:1px_solid_rgb(199_154_59/0.35)]">
-            {hosts.map(([he, she], i) => (
-              <li key={`${he.en}-${i}`} className={`break-inside-avoid py-2 ${!all && i >= PREVIEW ? 'hidden md:block' : ''}`}>
-                <span className={`block ${nameClass}`}>{L(he)}</span>
-                <span className={`block ${nameClass} text-rosewine/90`}>{L(she)}</span>
+        <ol className={`${WIDE_COL} pairs`}>
+          {hosts.map(([he, she], i) => (
+            <li key={`${he.en}-${she.en}`}>
+              <Reveal delay={(i % 3) * 0.05} className="pair">
+                <span aria-hidden="true" className="pair-num font-display">
+                  {num(i + 1)}
+                </span>
+                <span className="min-w-0">
+                  <span className="block font-semibold text-maroon">{L(he)}</span>
+                  <span className="block text-ink/85">{L(she)}</span>
+                </span>
+              </Reveal>
+            </li>
+          ))}
+        </ol>
+      )}
+
+      {welcomers.length > 0 && (
+        <Reveal className={`${WIDE_COL} mt-12 text-center`}>
+          <Rule className="mx-auto mb-2 max-w-md text-gold-deep">
+            <h3 className="shrink-0 px-1 font-display text-[clamp(1.4rem,5.8vw,1.9rem)] text-kumkum">{t.familyList.welcomers}</h3>
+          </Rule>
+          <ul className="mt-5 flex flex-wrap justify-center gap-2">
+            {welcomers.map((name) => (
+              <li key={name.en} className="name-tag">
+                {L(name)}
               </li>
             ))}
           </ul>
-          {long && (
-            <div className="mt-5 md:hidden">
-              <button type="button" aria-expanded={all} aria-controls="family-list" onClick={() => setAll((v) => !v)} className="q-link">
-                {all ? t.familyList.showLess : t.familyList.showAll(num(hosts.length * 2))}
-                <ChevronDown aria-hidden="true" className={`transition-transform duration-300 ${all ? 'rotate-180' : ''}`} />
-              </button>
-            </div>
-          )}
-
-          {welcomers.length > 0 && (
-            <>
-              <Hairline diamond className="mx-auto mb-7 mt-10 w-40" />
-              <h3 className="font-display text-[clamp(1.3rem,5vw,1.6rem)] leading-(--lh-display) text-rosewine">{t.familyList.welcomers}</h3>
-              <ul className="mx-auto mt-3 flex max-w-[46rem] flex-wrap justify-center gap-x-5 gap-y-1">
-                {welcomers.map((w, i) => (
-                  <li key={`${w.en}-${i}`} className="font-body text-[clamp(0.98rem,3.8vw,1.08rem)] leading-(--lh-body) text-ink/85">
-                    {L(w)}
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-4 font-display text-[clamp(1.05rem,4.2vw,1.25rem)] leading-(--lh-display) text-forest text-balance">{L(familyClosing)}</p>
-            </>
-          )}
-        </FadeIn>
+        </Reveal>
       )}
-    </section>
+
+      <Reveal className="mt-10 text-center">
+        <p className="text-balance font-display text-[clamp(1.25rem,5.2vw,1.7rem)] leading-[1.6] text-maroon">{L(wedding.familyClosing)}</p>
+      </Reveal>
+    </Band>
   );
 }

@@ -8,24 +8,21 @@ importers:
 
   .:
     dependencies:
-      '@fontsource/cormorant-garamond':
-        specifier: ^5.3.1
-        version: 5.3.1
-      '@fontsource/great-vibes':
-        specifier: ^5.3.1
-        version: 5.3.1
-      '@fontsource/hind':
-        specifier: ^5.3.1
-        version: 5.3.1
-      '@fontsource/hind-vadodara':
-        specifier: ^5.3.1
-        version: 5.3.1
-      '@fontsource/noto-serif-devanagari':
-        specifier: ^5.3.1
-        version: 5.3.1
-      '@fontsource/noto-serif-gujarati':
-        specifier: ^5.3.1
-        version: 5.3.1
+      '@fontsource/martel':
+        specifier: ^6.0.0
+        version: 6.0.0
+      '@fontsource/playfair-display':
+        specifier: ^6.0.0
+        version: 6.0.0
+      '@fontsource/rasa':
+        specifier: ^6.0.0
+        version: 6.0.0
+      '@fontsource/rozha-one':
+        specifier: ^6.0.0
+        version: 6.0.0
+      '@fontsource/shrikhand':
+        specifier: ^6.0.0
+        version: 6.0.0
       lucide-react:
         specifier: ^1.94.0
         version: 1.94.0(@types/react@19.3.4)(react@19.3.1)
@@ -237,23 +234,20 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@fontsource/cormorant-garamond@5.3.1':
-    resolution: {integrity: sha512-p4s1hwOL1LRi3yttsa53gytDm1PwcBI7ImJ5K/IRtLOxajZCCaQKLsNPE6VBs4e2YL3WkB6vEMon5ocHqPeO6w==}
+  '@fontsource/martel@6.0.0':
+    resolution: {integrity: sha512-+OtL/FSlA2b/VDmyF1blk9Zrvh73TStuuD6q9sgFHpHmOL3eg6THP0JnHTLU3ywntfwHoh92BE36ZMS7GV4ngA==}
 
-  '@fontsource/great-vibes@5.3.1':
-    resolution: {integrity: sha512-5EebbH7ArbGPjQUjbrJso1LmLyVC/ONpDKc3+C3GT3mfgfWfMu94KbuoyEcnbRCx2ti/LkksmSCHnri3ZhE27A==}
+  '@fontsource/playfair-display@6.0.0':
+    resolution: {integrity: sha512-2bn/RUl+AumclZLBf3w1CVtU866YfQ3u/xX9PYVU72Dm9fhrhVmOXZwOQJIjxDRM1rFqark4lSnqSmK8L/YKzw==}
 
-  '@fontsource/hind-vadodara@5.3.1':
-    resolution: {integrity: sha512-G6xDl5XncmH3+08JvIiGuU2FCvjLGE/yJbFLXJk2LlyKEj+aAFhm2Ck32/BnmbyYObPnrWRPcXPuesQrcUdp5Q==}
+  '@fontsource/rasa@6.0.0':
+    resolution: {integrity: sha512-xWvu5uzfaWvV2gngEYKw5rF7pHg1aOzLfUKpCwWow/YqL/DnNFOJUXyeZb1t/UmKMJrOdWP390bM5PhCpLch3w==}
 
-  '@fontsource/hind@5.3.1':
-    resolution: {integrity: sha512-aAWibCWewkR3/GI22BNng3GEnulYFps2vLLtQcxcoxWeZRDa9fAVbPAdxWKaxBxW4jf0g5G2XX4lr27Q8enJ2w==}
+  '@fontsource/rozha-one@6.0.0':
+    resolution: {integrity: sha512-dgC4jW88r9J4nRYW3iMNztmBnPMBYIC1W0AJJnpqt89ZKRscB8eIZBg3z0gDtHH5N+0iwJ8enqz0/TUMes8smg==}
 
-  '@fontsource/noto-serif-devanagari@5.3.1':
-    resolution: {integrity: sha512-Vlx+hNzYRKGCyXKMOLjDrqmyznC/ceJkmMkZPfzAtVeQ559AXMplLSA5h3KM8g5jquez76YowLA554RBSugbXQ==}
-
-  '@fontsource/noto-serif-gujarati@5.3.1':
-    resolution: {integrity: sha512-21p7bqY6pIF/hGjr2qP+t4cBVS1Ds7VfxJ1r7Ym9GKd2zdH2qtSWzvB7CBorp1nX2gGEoVE2/V4cIRHcqbhfUA==}
+  '@fontsource/shrikhand@6.0.0':
+    resolution: {integrity: sha512-5BuFjwi33hZCh9kJxGJ+22IWsdvIy8iRJf5Cs1Sjqm6+yeHvY47foFUqPD/M2UIGWk/tQ0/z+hOE6Nmkxdq/nA==}
 
   '@jridgewell/gen-mapping@0.3.13':
     resolution: {integrity: sha512-2kkt/7niJ6MgEPxF0bYdQ6etZaA+fQvDcLKckhy1yIQOzaoKjBBjSj63/aLVjYE3qhRt5dvM+uUyfCg6UKCBbA==}
@@ -1120,17 +1114,15 @@ snapshots:
   '@esbuild/win32-x64@0.28.2':
     optional: true
 
-  '@fontsource/cormorant-garamond@5.3.1': {}
+  '@fontsource/martel@6.0.0': {}
 
-  '@fontsource/great-vibes@5.3.1': {}
+  '@fontsource/playfair-display@6.0.0': {}
 
-  '@fontsource/hind-vadodara@5.3.1': {}
+  '@fontsource/rasa@6.0.0': {}
 
-  '@fontsource/hind@5.3.1': {}
+  '@fontsource/rozha-one@6.0.0': {}
 
-  '@fontsource/noto-serif-devanagari@5.3.1': {}
-
-  '@fontsource/noto-serif-gujarati@5.3.1': {}
+  '@fontsource/shrikhand@6.0.0': {}
 
   '@jridgewell/gen-mapping@0.3.13':
     dependencies:

@@ -1,117 +1,79 @@
-import { Fragment } from 'react';
+import { Home, MapPin } from 'lucide-react';
+import { Rings } from '../../assets/svg/regal';
 import { wedding, type Family } from '../../data/wedding';
 import { useI18n } from '../../i18n';
-import { FadeIn, GRID_COL, Hairline, SECTION, SectionHeading } from './common';
+import { Band, Reveal, SectionTitle } from './common';
 
-/** Two gold rings linked together: the two families joined. */
-function Rings({ className = '' }: { className?: string }) {
+/** One family on a paper card: which side it is, its name, the parents and where they are from. */
+function FamilyCard({ family, label, root = false }: { family: Family; label: string; root?: boolean }) {
+  const { t, L } = useI18n();
   return (
-    <svg viewBox="0 0 48 30" className={className} aria-hidden="true" fill="none" stroke="#C29A45" strokeWidth={1.3}>
-      <circle cx="18" cy="16" r="10.5" />
-      <circle cx="30" cy="16" r="10.5" />
-      <path d="M24 0.8 L26 3.6 L24 6.4 L22 3.6Z" fill="#C29A45" stroke="none" />
-    </svg>
-  );
-}
-
-/** One family, set like a page of the card: side, family name, parents, then home and native place. */
-function FamilyColumn({ side, family, delay }: { side: string; family: Family; delay: number }) {
-  const { t, L, lang } = useI18n();
-  const en = lang === 'en';
-  const label = en ? 'caps-spaced font-ui text-[11px] font-semibold' : 'font-ui text-[0.9rem]';
-  const body = en ? 'font-latin text-[1.2rem] leading-[1.45]' : 'font-body text-[clamp(1rem,3.8vw,1.07rem)] leading-[1.8]';
-  return (
-    <FadeIn delay={delay} className="mx-auto w-full max-w-[24rem] text-center">
-      <p className={`text-rosewine ${label}`}>{side}</p>
-      <h3
-        className={`mt-1 text-forest ${
-          en ? 'font-latin text-[clamp(1.9rem,7vw,2.35rem)] font-medium leading-[1.25]' : 'font-display text-[clamp(1.75rem,6.6vw,2.2rem)] leading-[1.55]'
-        }`}
-      >
-        {t.families.familyOf(L(family.surname))}
-      </h3>
-      <Hairline diamond className="mx-auto mt-3 w-28" />
-
-      <dl className={`text-ink/85 ${body}`}>
-        <div className="mt-5">
-          <dt className={`mb-1 text-gold-deep ${label}`}>{t.families.parents}</dt>
-          <dd>{L(family.father)}</dd>
-          <dd>{L(family.mother)}</dd>
+    <div className={`family-card ${root ? 'family-card-root' : ''}`}>
+      <p className="family-label">{label}</p>
+      <h3 className="family-name font-display">{t.families.familyOf(L(family.surname))}</h3>
+      <p className="family-parents">
+        <span>{L(family.father)}</span>
+        <span>{L(family.mother)}</span>
+      </p>
+      <dl className="family-places">
+        <div>
+          <dt>
+            <MapPin aria-hidden="true" className="size-[1em]" strokeWidth={1.8} />
+            {t.families.village}
+          </dt>
+          <dd>{L(family.village)}</dd>
         </div>
-        <Hairline className="mx-auto mt-6 w-full max-w-[18rem]" />
-        <div className={`mt-5 grid gap-x-4 ${family.residence ? 'grid-cols-2' : ''}`}>
+        {family.residence && (
           <div>
-            <dt className={`mb-0.5 text-gold-deep ${label}`}>{t.families.village}</dt>
-            <dd className="text-balance">{L(family.village)}</dd>
+            <dt>
+              <Home aria-hidden="true" className="size-[1em]" strokeWidth={1.8} />
+              {t.families.residence}
+            </dt>
+            <dd>{L(family.residence)}</dd>
           </div>
-          {family.residence && (
-            <div>
-              <dt className={`mb-0.5 text-gold-deep ${label}`}>{t.families.residence}</dt>
-              <dd className="text-balance">{L(family.residence)}</dd>
-            </div>
-          )}
-        </div>
+        )}
       </dl>
-    </FadeIn>
-  );
-}
-
-/** The gold join between two blocks: horizontal on phones, and (with `upright`) vertical from md up. */
-function Join({ upright = false }: { upright?: boolean }) {
-  return (
-    <div
-      aria-hidden="true"
-      className={`mx-auto flex w-full max-w-[16rem] items-center gap-3 ${upright ? 'my-10 md:my-0 md:h-full md:w-auto md:max-w-none md:flex-col' : 'my-10 md:my-12'}`}
-    >
-      <span className={`h-px flex-1 bg-gradient-to-r from-transparent to-gold/70 ${upright ? 'md:h-auto md:w-px md:bg-gradient-to-b' : ''}`} />
-      <Rings className="w-11 shrink-0" />
-      <span className={`h-px flex-1 bg-gradient-to-l from-transparent to-gold/70 ${upright ? 'md:h-auto md:w-px md:bg-gradient-to-t' : ''}`} />
     </div>
   );
 }
 
 /**
- * "પરિવાર": the inviting family (the grooms' side) first, then each bride's family beneath it,
- * joined by pairs of gold rings. With a single couple it is the classic two columns.
+ * The families as a tree: the inviting family at the root, a branch to each son's wedding, and
+ * under each couple the family the bride comes from.
  */
 export function FamiliesSection() {
   const { t, L } = useI18n();
   const { couples, hostFamily } = wedding;
-  const first = couples[0];
-  if (!first) return null;
-
-  if (couples.length === 1) {
-    return (
-      <section id="families" aria-labelledby="families-title" className={`${SECTION} wash-a fade-t fade-b`}>
-        <SectionHeading id="families" title={t.families.heading} subtitle={t.families.subheading} />
-        <div className={`${GRID_COL} grid md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] md:gap-x-10 lg:gap-x-16`}>
-          <FamilyColumn side={t.families.groom} family={hostFamily} delay={0} />
-          <Join upright />
-          <FamilyColumn side={t.families.bride} family={first.brideFamily} delay={0.12} />
-        </div>
-      </section>
-    );
-  }
-
   return (
-    <section id="families" aria-labelledby="families-title" className={`${SECTION} wash-a fade-t fade-b`}>
-      <SectionHeading id="families" title={t.families.heading} subtitle={t.families.subheading} />
-      <div className={GRID_COL}>
-        <FamilyColumn side={t.families.groom} family={hostFamily} delay={0} />
-        <Join />
-        <div className="grid md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] md:gap-x-10 lg:gap-x-16">
+    <Band id="families" tone="wine" from="paper">
+      <SectionTitle id="families" tone="wine" title={t.families.heading} subtitle={t.families.subheading} />
+
+      <div className="tree" style={{ ['--branches' as string]: couples.length }}>
+        <Reveal className="tree-root">
+          <FamilyCard family={hostFamily} label={t.families.groom} root />
+        </Reveal>
+
+        <div aria-hidden="true" className="tree-fork">
+          <span className="tree-trunk" />
+          {couples.length > 1 && <span className="tree-bar" />}
+        </div>
+
+        <div className="tree-branches">
           {couples.map((c, i) => (
-            <Fragment key={c.id}>
-              {i > 0 && (
-                <div aria-hidden="true" className="mx-auto my-10 flex w-full max-w-[16rem] items-center md:my-0 md:h-full md:w-auto md:max-w-none md:flex-col">
-                  <span className="h-px flex-1 bg-gradient-to-r from-transparent via-gold/70 to-transparent md:h-auto md:w-px md:bg-gradient-to-b" />
-                </div>
-              )}
-              <FamilyColumn side={t.families.brideOf(L(c.bride.name))} family={c.brideFamily} delay={0.1 + i * 0.1} />
-            </Fragment>
+            <div key={c.id} className="tree-branch">
+              <Reveal delay={i * 0.1} className="tree-couple">
+                <span className="font-display">{L(c.groom.name)}</span>
+                <Rings className="tree-rings" />
+                <span className="font-display">{L(c.bride.name)}</span>
+              </Reveal>
+              <span aria-hidden="true" className="tree-drop" />
+              <Reveal delay={0.1 + i * 0.1} className="w-full flex-1">
+                <FamilyCard family={c.brideFamily} label={couples.length > 1 ? t.families.brideOf(L(c.bride.name)) : t.families.bride} />
+              </Reveal>
+            </div>
           ))}
         </div>
       </div>
-    </section>
+    </Band>
   );
 }

@@ -1,92 +1,68 @@
-import { Ganesh } from '../../assets/svg/ornaments';
+import { Ganesh, Kalash } from '../../assets/svg/ornaments';
 import { wedding } from '../../data/wedding';
 import { useI18n } from '../../i18n';
-import { Garland, type StrandSpec } from './Garland';
 import { Rule, Sheet } from './Sheet';
 
-const TORAN: StrandSpec[] = [
-  { x: 4, beads: 16 },
-  { x: 25, beads: 11 },
-  { x: 46, beads: 7, bell: false },
-  { x: 67, beads: 9 },
-];
-
-/** Page 2: the invitation itself: Ganesh, invocations, shloka, the request and the couple. */
+/** Page 2: the invitation itself: Ganesh, invocations, the welcome to the gods, the request and the couples. */
 export function InvitePage() {
   const { t, L, lines, lang } = useI18n();
   const couples = wedding.couples;
   const inv = wedding.invitation;
-  const [first, ...rest] = wedding.invocations;
-  const half = Math.ceil(rest.length / 2);
-  const meaning = L(wedding.shloka.meaning);
   const en = lang === 'en';
   const many = couples.length > 1;
-  const nameCls = en
-    ? `font-script leading-[1.2] text-forest ${many ? 'text-[5.6cqi]' : 'text-[7cqi]'}`
-    : `font-display text-forest ${many ? 'text-[4.6cqi] leading-[1.55]' : 'pp-names'}`;
+  const nameCls = `font-display ${en ? (many ? 'text-[5cqi] leading-[1.25]' : 'text-[6.4cqi] leading-[1.2]') : many ? 'text-[5.4cqi] leading-[1.42]' : 'pp-names'}`;
 
   return (
-    <Sheet
-      label="2"
-      wash="b"
-      className="justify-center"
-      art={
-        <>
-          <Garland w={20} sw={12} className="left-[2.5cqi] top-0" strands={TORAN} />
-          <Garland w={20} sw={12} side="right" className="right-[2.5cqi] top-0" strands={TORAN} />
-        </>
-      }
-    >
-      {/* Ganesh flanked by the invocations, as on the card */}
-      <div className="grid w-full max-w-[80cqi] grid-cols-[1fr_auto_1fr] items-center gap-x-[2cqi]">
-        <div className="pp-small text-balance text-right text-rosewine">
-          {rest.slice(0, half).map((i) => (
-            <p key={i.en}>{L(i)}</p>
-          ))}
-        </div>
-        <Ganesh className="h-[11cqi] w-[11cqi] text-gold" accent="#C79A3B" />
-        <div className="pp-small text-balance text-left text-rosewine">
-          {rest.slice(half).map((i) => (
-            <p key={i.en}>{L(i)}</p>
-          ))}
-        </div>
+    <Sheet label="2" className="justify-center">
+      {/* Ganesh between two kalash, the invocations under him, as on the card */}
+      <div className="flex items-end justify-center gap-[5cqi]">
+        <Kalash className="h-[8.6cqi] w-auto" />
+        <Ganesh className="size-[9.6cqi] text-maroon" accent="#b5832a" />
+        <Kalash className="h-[8.6cqi] w-auto" />
       </div>
-      {first && <p className="pp-body mt-[0.4cqi] font-display text-rosewine">{L(first)}</p>}
+      <p className="pp-small flex flex-wrap justify-center gap-x-[3cqi] font-semibold text-kumkum">
+        {wedding.invocations.map((v) => (
+          <span key={v.en}>{L(v)}</span>
+        ))}
+      </p>
 
-      <div className="pp-body mt-[0.6cqi] font-display text-forest">
+      <div className="pp-body mt-[0.6cqi] font-semibold text-gold-deep">
         {lines(wedding.shloka.lines).map((l) => (
           <p key={l}>{l}</p>
         ))}
       </div>
-      {meaning && <p className="pp-small max-w-[66cqi] text-balance italic text-ink/65">{meaning}</p>}
 
-      <Rule className="mt-[1.8cqi] w-[32cqi]" />
+      <Rule className="mt-[1.6cqi] w-[32cqi] text-gold-deep" />
 
-      <h1 className={`mt-[1cqi] font-display text-rosewine ${en ? 'text-[4.6cqi] leading-[1.2]' : 'text-[4.2cqi] leading-[1.7]'}`}>{L(inv.heading)}</h1>
-      <p className="pp-small mt-[0.6cqi] max-w-[78cqi] text-balance text-ink/80">
+      <p className={`mt-[1.2cqi] max-w-[70cqi] text-balance font-display text-kumkum ${en ? 'pp-lead italic' : 'pp-lead'}`}>{L(inv.verse)}</p>
+      <p className="pp-small mt-[1cqi] max-w-[78cqi] text-balance">
         {L(inv.request)}
         <br />
-        {L(inv.hostParentage)}
+        <span className="font-semibold text-maroon">{L(inv.hostParentage)}</span>
       </p>
 
-      <div className={`mt-[1.4cqi] grid w-full max-w-[84cqi] gap-x-[3cqi] ${many ? 'grid-cols-2' : ''}`}>
+      <div className={`mt-[1.8cqi] grid w-full max-w-[82cqi] gap-x-[3cqi] ${many ? 'grid-cols-2' : ''}`}>
         {couples.map((c) => (
-          <div key={c.id}>
-            <p className={nameCls}>
-              {L(c.groom.prefix) && <span className="text-[0.62em]">{L(c.groom.prefix)} </span>}
+          <div key={c.id} className="pp-couple">
+            <p className={`${nameCls} text-kumkum`}>
+              {L(c.groom.prefix) && <span className="font-body text-[0.46em] font-semibold opacity-80">{L(c.groom.prefix)} </span>}
               {L(c.groom.name)}
             </p>
-            <p className={`text-gold-deep ${en ? 'pp-micro pp-caps font-semibold' : 'pp-small font-display'}`}>{t.common.shubhVivah}</p>
-            <p className={nameCls}>
-              {L(c.bride.prefix) && <span className="text-[0.62em]">{L(c.bride.prefix)} </span>}
+            <p className="pp-micro mx-auto flex w-[70%] items-center gap-[1.2cqi] font-semibold text-gold-deep">
+              <span className="h-px flex-1 bg-linear-to-r from-transparent to-current" aria-hidden="true" />
+              {t.common.shubhVivah}
+              <span className="h-px flex-1 bg-linear-to-l from-transparent to-current" aria-hidden="true" />
+            </p>
+            <p className={`${nameCls} text-maroon`}>
+              {L(c.bride.prefix) && <span className="font-body text-[0.46em] font-semibold opacity-80">{L(c.bride.prefix)} </span>}
               {L(c.bride.name)}
             </p>
-            <p className="pp-micro mx-auto mt-[0.3cqi] max-w-[36cqi] text-balance text-rosewine">{L(c.brideParentage)}</p>
+            <p className="pp-micro mx-auto mt-[0.3cqi] max-w-[34cqi] text-balance text-ink-soft">{L(c.brideParentage)}</p>
           </div>
         ))}
       </div>
 
-      <p className="pp-small mt-[1.4cqi] max-w-[80cqi] text-pretty text-ink/80">{L(inv.blessingAsk)}</p>
+      <p className="pp-small mt-[1.8cqi] max-w-[80cqi] text-pretty">{L(inv.blessingAsk)}</p>
     </Sheet>
   );
 }

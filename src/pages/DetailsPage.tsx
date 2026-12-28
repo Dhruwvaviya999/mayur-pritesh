@@ -1,16 +1,16 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo } from 'react';
 import { BlessingsSection } from '../components/details/BlessingsSection';
-import { FloatingControls, MenuOverlay, PageLanguageChip, SectionRail } from '../components/details/Chrome';
 import { ContactSection } from '../components/details/ContactSection';
 import { DatesSection } from '../components/details/DatesSection';
+import { Dock } from '../components/details/Dock';
 import { EventsSection } from '../components/details/EventsSection';
 import { FamiliesSection } from '../components/details/FamiliesSection';
 import { FamilyListSection } from '../components/details/FamilyListSection';
 import { Footer } from '../components/details/Footer';
 import { GallerySection } from '../components/details/GallerySection';
 import { Hero } from '../components/details/Hero';
+import { InvitationSection } from '../components/details/InvitationSection';
 import { MameruSection } from '../components/details/MameruSection';
-import { PoemSection } from '../components/details/PoemSection';
 import { VenueSection } from '../components/details/VenueSection';
 import { wedding } from '../data/wedding';
 import { useAutoScroll } from '../hooks/useAutoScroll';
@@ -21,11 +21,9 @@ import { useMusic } from '../lib/music';
 
 const showList = (n: number) => n > 0 || import.meta.env.DEV;
 
-/** Route "/details": the full invitation, one well-paced scroll. */
+/** Route "/details": the full invitation, one well-paced scroll of dark and paper bands. */
 export default function DetailsPage() {
   const guest = useMemo(() => readGuest(), []);
-  const [menu, setMenu] = useState(false);
-  const menuRef = useRef<HTMLButtonElement>(null);
 
   // Music is heard only on this route: fade in on arrival, fade out on leaving.
   const music = useMusic();
@@ -40,8 +38,8 @@ export default function DetailsPage() {
       'hero',
       'invitation',
       'dates',
-      'families',
       'events',
+      'families',
       ...(wedding.mameru.length > 0 ? (['mameru'] as const) : []),
       ...(showList(wedding.blessings.length) ? (['blessings'] as const) : []),
       ...(showList(wedding.hosts.length + wedding.welcomers.length) ? (['family'] as const) : []),
@@ -55,21 +53,14 @@ export default function DetailsPage() {
   // On arrival the page reads itself down to the end; any touch hands control back.
   useAutoScroll(sections);
 
-  const openMenu = useCallback(() => setMenu(true), []);
-  const closeMenu = useCallback(() => setMenu(false), []);
-
   return (
     <>
-      {/* No header bar: a language chip that scrolls away with the hero, and two quiet discs bottom-right. */}
-      <PageLanguageChip />
-      {/* Early in the tab order (right after the language chip), though it floats bottom-right. */}
-      <FloatingControls onMenu={openMenu} menuOpen={menu} menuRef={menuRef} />
       <main id="main">
         <Hero />
-        <PoemSection guest={guest} />
+        <InvitationSection guest={guest} />
         <DatesSection />
-        <FamiliesSection />
         <EventsSection />
+        <FamiliesSection />
         <MameruSection />
         <BlessingsSection />
         <FamilyListSection />
@@ -78,8 +69,7 @@ export default function DetailsPage() {
         <ContactSection />
       </main>
       <Footer />
-      <SectionRail sections={sections} active={active} hidden={menu} />
-      <MenuOverlay open={menu} onClose={closeMenu} sections={sections} active={active} returnFocusRef={menuRef} />
+      <Dock active={active} />
     </>
   );
 }

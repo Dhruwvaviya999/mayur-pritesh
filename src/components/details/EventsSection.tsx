@@ -1,195 +1,129 @@
-import { Fragment, useEffect, useRef, useState, type KeyboardEvent } from 'react';
-import { ArrowDown, ExternalLink, MapPin } from 'lucide-react';
-import { AnimatePresence, m } from 'motion/react';
-import { mapsLink, venueOf, wedding, type Day } from '../../data/wedding';
+import { CalendarPlus, MapPin } from 'lucide-react';
+import { EventGlyph } from '../../assets/svg/eventIcons';
+import { venueOf, wedding, type Day, type WeddingEvent } from '../../data/wedding';
+import { scrollToSection } from '../../hooks/useScrollSpy';
 import { useI18n } from '../../i18n';
-import { EventCard, EventMedal } from '../EventCard';
-import { FadeIn, SectionHeading } from './common';
+import { downloadIcs, googleCalendarUrl, type CalendarEvent } from '../../lib/calendar';
+import { Band, Reveal, SectionTitle, WIDE_COL } from './common';
 
-/** Splits "YYYY-MM-DD" into the pieces a day tab shows: "2 February" and the weekday. */
-function useDateParts() {
-  const { t, num } = useI18n();
-  return (iso: string) => {
-    const [y = 0, mo = 1, d = 1] = iso.split('-').map(Number);
-    return {
-      dayMonth: `${num(d)} ${t.common.months[mo - 1]}`,
-      weekday: t.common.weekdays[new Date(Date.UTC(y, mo - 1, d)).getUTCDay()],
-    };
-  };
-}
+/** The ceremony the countdown runs to. */
+const isMain = (e: WeddingEvent) => e.icon === 'hastmelap';
 
-/** Fired by the date stubs in the Dates calendar: `{ day: 'day1' | 'day2' }` selects that day's tab. */
-const SELECT_DAY_EVENT = 'pm:select-day';
+/** Asks the venue section to show a given venue (it listens for this event). */
+export const SHOW_VENUE = 'venue:show';
 
-/*
- * Timeline geometry. Phones: medallion column on the left, text beside it.
- * md and up: a centred spine; the time sits to its left, the ritual to its right.
+/**
+ * One ritual as an entry pass: the icon on a tear-off stub, then the time, the name as the card
+ * prints it and one line that says what happens. The Hast Melap gets the wine-and-gold pass.
  */
-const ROW =
-  'relative grid grid-cols-[2.5rem_minmax(0,1fr)] gap-x-5 pb-10 last:pb-0 md:grid-cols-[minmax(0,1fr)_2.75rem_minmax(0,1fr)] md:gap-x-8 md:pb-12';
-const THREAD = 'left-[calc(1.25rem-0.5px)] top-[calc(2.5rem+6px)] bottom-1.5 md:left-[calc(50%-0.5px)] md:top-[calc(2.75rem+6px)]';
-
-function DayPanel({ day }: { day: Day }) {
+function Ticket({ event }: { event: WeddingEvent }) {
   const { t, L, eventTime } = useI18n();
-  const venue = venueOf(day);
-
+  const main = isMain(event);
   return (
-    <div>
-      {/* the day's line on the card: its name, the tithi and where it happens */}
-      <div className="mx-auto mb-12 max-w-[42rem] text-center sm:mb-14">
-        {L(day.title) !== t.events.heading && (
-          <p className="font-display text-[clamp(1.35rem,4.8vw,1.75rem)] leading-(--lh-display) text-rosewine text-balance">{L(day.title)}</p>
-        )}
-        <p className="font-body text-[0.98rem] leading-(--lh-body) text-forest/80 text-balance">{L(day.tithi)}</p>
-        <p className="q-label caps-spaced mt-5">{L(venue.label)}</p>
-        <a href={mapsLink(venue)} target="_blank" rel="noopener noreferrer" className="q-link max-w-full">
-          <MapPin aria-hidden="true" />
-          <span className="min-w-0 text-balance">{L(venue.name)}</span>
-          <ExternalLink aria-hidden="true" className="size-3.5 opacity-70" />
-        </a>
+    <article className={`ticket ${main ? 'ticket-main' : ''}`}>
+      <div className="ticket-stub" aria-hidden="true">
+        <span className="ticket-medal">
+          <EventGlyph icon={event.icon} className="size-7" />
+        </span>
       </div>
-
-      <ol className="mx-auto max-w-[36rem] md:max-w-[52rem]">
-        {day.events.map((e, i) => {
-          const highlight = e.icon === 'hastmelap';
-          const last = i === day.events.length - 1;
-          return (
-            <m.li
-              key={e.id}
-              className={ROW}
-              initial={{ opacity: 0, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '0px 0px -40px 0px' }}
-              transition={{ duration: 0.5, ease: [0.22, 0.8, 0.24, 1], delay: Math.min(i, 4) * 0.04 }}
-            >
-              {!last && <span aria-hidden="true" className={`ev-thread ${THREAD}`} />}
-              {/* md and up: the time, set to the left of the spine */}
-              <p className="hidden pt-[0.45rem] text-right md:block">
-                <span className="font-display text-[1.12rem] leading-[1.7] text-gold-deep text-balance">
-                  {eventTime(e)}
-                </span>
-              </p>
-              <EventMedal event={e} highlight={highlight} />
-              <EventCard event={e} highlight={highlight} timeAside />
-            </m.li>
-          );
-        })}
-      </ol>
-    </div>
+      <div className="ticket-body">
+        {main && <span className="ticket-tag">{t.events.main}</span>}
+        <p className="ticket-time">{eventTime(event)}</p>
+        <h4 className="ticket-name font-display">{L(event.name)}</h4>
+        {event.note && <p className="ticket-note">{L(event.note)}</p>}
+        <p className="ticket-about text-pretty">{L(event.about)}</p>
+      </div>
+    </article>
   );
 }
 
-/** "લગ્નોત્સવ ના મધુર અવસરો": the two-day programme. */
-export function EventsSection() {
-  const { t, num } = useI18n();
-  const parts = useDateParts();
-  const [active, setActive] = useState(0);
-  const tabs = useRef<(HTMLButtonElement | null)[]>([]);
-  const days = wedding.days;
-  const day = days[active] ?? days[0]!;
+function DayBlock({ day, index }: { day: Day; index: number }) {
+  const fmt = useI18n();
+  const { t, L, num, date, eventTime, coupleShort } = fmt;
+  const venue = venueOf(day);
+  const [, , d = '1'] = day.date.split('-');
+  // "Elite Tower, Dombivli (East)" already names the place; the hall's short form is only its area.
+  const short = L(venue.short);
+  const place = short.startsWith(L(venue.name)) ? short : `${L(venue.name)}, ${short}`;
 
-  // The Dates calendar above asks for a day (then scrolls here itself).
-  useEffect(() => {
-    const onSelect = (e: Event) => {
-      const id = (e as CustomEvent<{ day?: unknown } | null>).detail?.day;
-      const i = wedding.days.findIndex((d) => d.id === id);
-      if (i >= 0) setActive(i);
-    };
-    window.addEventListener(SELECT_DAY_EVENT, onSelect);
-    return () => window.removeEventListener(SELECT_DAY_EVENT, onSelect);
-  }, []);
+  const calendar = (): CalendarEvent => ({
+    uid: `${day.id}@${new URL(wedding.siteUrl).hostname}`,
+    title: t.events.calendarTitle(coupleShort(), L(day.title)),
+    details: [`${t.events.calendarDetails}:`, ...day.events.map((e) => `${eventTime(e)}: ${L(e.name)}`)].join('\n'),
+    location: `${L(venue.name)}, ${L(venue.address)}`,
+    start: day.calendar.start,
+    end: day.calendar.end,
+  });
 
-  const onKey = (e: KeyboardEvent) => {
-    let next: number;
-    if (e.key === 'ArrowRight') next = (active + 1) % days.length;
-    else if (e.key === 'ArrowLeft') next = (active - 1 + days.length) % days.length;
-    else if (e.key === 'Home') next = 0;
-    else if (e.key === 'End') next = days.length - 1;
-    else return;
-    e.preventDefault();
-    setActive(next);
-    tabs.current[next]?.focus();
+  const showVenue = () => {
+    window.dispatchEvent(new CustomEvent(SHOW_VENUE, { detail: venue.id }));
+    scrollToSection('venue');
   };
 
   return (
-    <section id="events" aria-labelledby="events-title" className="wash-c fade-t fade-b section-pad py-16 sm:py-20 md:py-24">
-      <SectionHeading id="events" title={t.events.heading} subtitle={t.events.subheading} />
-
-      {/* day tabs: compact two-line labels (the big date numerals live in the Dates calendar above) */}
-      <FadeIn className="mx-auto mb-10 max-w-lg sm:mb-12">
-        <div role="tablist" aria-label={t.events.heading} onKeyDown={onKey} className="flex items-stretch justify-center">
-          {days.map((d, i) => {
-            const selected = i === active;
-            const p = parts(d.date);
-            return (
-              <Fragment key={d.id}>
-                {i > 0 && (
-                  <span aria-hidden="true" className="mx-2 w-px shrink-0 bg-gradient-to-b from-gold/0 via-gold/60 to-gold/0 sm:mx-6" />
-                )}
-                <button
-                  ref={(el) => {
-                    tabs.current[i] = el;
-                  }}
-                  role="tab"
-                  id={`tab-${d.id}`}
-                  aria-selected={selected}
-                  aria-controls={`panel-${d.id}`}
-                  tabIndex={selected ? 0 : -1}
-                  onClick={() => setActive(i)}
-                  className="ev-tab group relative flex min-w-0 flex-1 flex-col items-center px-2 pb-6 pt-1 text-center"
-                >
-                  {/* "Click here" with one nodding arrow above each day: the same quiet link style as the date stubs */}
-                  <span
-                    aria-hidden="true"
-                    className={`mb-1.5 inline-flex items-center gap-1 font-ui text-[12px] caps-spaced transition-colors ${
-                      selected ? 'text-rosewine/80' : 'text-rosewine/60 group-hover:text-rosewine/80'
-                    }`}
-                  >
-                    {t.events.tapDay}
-                    <ArrowDown className="ev-nudge size-3.5 text-gold-deep" />
-                  </span>
-                  <span className={`q-label caps-spaced block ${selected ? '' : 'text-ink/60'}`}>{t.common.dayN(num(i + 1))}</span>
-                  <span
-                    className={`mt-0.5 block font-display text-[clamp(1.15rem,4.4vw,1.4rem)] leading-(--lh-display) ${
-                      selected ? 'text-rosewine' : 'text-ink/60 group-hover:text-ink/80'
-                    }`}
-                  >
-                    {p.dayMonth}
-                  </span>
-                  <span className={`block font-body text-[0.95rem] leading-(--lh-body) ${selected ? 'text-forest' : 'text-ink/60'}`}>
-                    {p.weekday}
-                  </span>
-                  {/* the chosen day: a small gold flourish underneath (fades, never slides) */}
-                  <span
-                    aria-hidden="true"
-                    className={`absolute bottom-1 left-1/2 flex -translate-x-1/2 items-center gap-1.5 transition-opacity duration-300 ${
-                      selected ? 'opacity-100' : 'opacity-0'
-                    }`}
-                  >
-                    <span className="h-px w-7 bg-gradient-to-r from-gold/0 to-gold" />
-                    <span className="size-1.5 rotate-45 bg-gold" />
-                    <span className="h-px w-7 bg-gradient-to-l from-gold/0 to-gold" />
-                  </span>
-                </button>
-              </Fragment>
-            );
-          })}
+    <section id={`day-${day.id}`} aria-labelledby={`day-${day.id}-title`} className="day">
+      <Reveal className="day-head">
+        <div className="day-date" aria-hidden="true">
+          <span className="font-display">
+            <span className="foil">{num(d.padStart(2, '0'))}</span>
+          </span>
         </div>
-      </FadeIn>
+        <div className="min-w-0">
+          <p className="day-kicker">{t.common.dayN(num(index + 1))}</p>
+          <h3 id={`day-${day.id}-title`} className="day-title font-display">
+            {L(day.title)}
+          </h3>
+          <p className="day-when">
+            <time dateTime={day.date}>{date(day.date, 'long')}</time>
+          </p>
+          <p className="day-tithi">{L(day.tithi)}</p>
+        </div>
+        <button type="button" className="day-venue" onClick={showVenue}>
+          <MapPin aria-hidden="true" className="size-[1.1em] shrink-0 text-marigold" strokeWidth={1.8} />
+          <span className="min-w-0">
+            <span className="block text-[0.82em] text-cream/70">{L(venue.label)}</span>
+            <span className="block font-semibold">{place}</span>
+          </span>
+        </button>
+      </Reveal>
 
-      <div id={`panel-${day.id}`} role="tabpanel" aria-labelledby={`tab-${day.id}`}>
-        <AnimatePresence mode="wait" initial={false}>
-          <m.div
-            key={day.id}
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -6 }}
-            transition={{ duration: 0.28, ease: [0.22, 0.8, 0.24, 1] }}
-          >
-            <DayPanel day={day} />
-          </m.div>
-        </AnimatePresence>
-      </div>
+      <ol className={`tickets ${day.events.length <= 3 ? 'tickets-few' : ''}`}>
+        {day.events.map((e, i) => (
+          <li key={e.id} className={isMain(e) ? 'tickets-main' : ''}>
+            <Reveal delay={(i % 2) * 0.06} className="h-full">
+              <Ticket event={e} />
+            </Reveal>
+          </li>
+        ))}
+      </ol>
+
+      <Reveal className="mt-5 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-[0.95em]">
+        <span className="inline-flex items-center gap-1.5 font-semibold text-gold-deep">
+          <CalendarPlus aria-hidden="true" className="size-[1.1em]" strokeWidth={1.8} />
+          {t.events.addToCalendar}
+        </span>
+        <a className="btn btn-ink !min-h-10 !px-4 !py-1 !text-[0.92em]" lang="en" href={googleCalendarUrl(calendar())} target="_blank" rel="noopener noreferrer">
+          {t.events.google}
+        </a>
+        <button type="button" className="btn btn-ink !min-h-10 !px-4 !py-1 !text-[0.92em]" lang="en" onClick={() => downloadIcs(calendar(), `${day.id}.ics`)}>
+          {t.events.ics}
+        </button>
+      </Reveal>
     </section>
+  );
+}
+
+/** The programme: each day under its own wine header, every ritual an entry pass. */
+export function EventsSection() {
+  const { t } = useI18n();
+  return (
+    <Band id="events" tone="paper" from="wine">
+      <SectionTitle id="events" tone="paper" title={t.events.heading} subtitle={t.events.subheading} />
+      <div className={`${WIDE_COL} space-y-14 sm:space-y-16`}>
+        {wedding.days.map((day, i) => (
+          <DayBlock key={day.id} day={day} index={i} />
+        ))}
+      </div>
+    </Band>
   );
 }

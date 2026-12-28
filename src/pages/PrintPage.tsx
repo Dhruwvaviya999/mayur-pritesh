@@ -33,7 +33,7 @@ export default function PrintPage() {
   );
 }
 
-const QR_OPTS = { type: 'svg' as const, margin: 0, errorCorrectionLevel: 'M' as const, color: { dark: '#173F5F', light: '#FFFDF8' } };
+const QR_OPTS = { type: 'svg' as const, margin: 0, errorCorrectionLevel: 'M' as const, color: { dark: '#4A0D1A', light: '#FFFAF0' } };
 
 const LANG_LABEL: Record<Lang, string> = { gu: 'ગુજરાતી', hi: 'हिन्दी', en: 'English' };
 
@@ -68,21 +68,19 @@ function PrintDocument({ weddingOnly }: { weddingOnly: boolean }) {
 
   return (
     <div id="print-doc" data-ready={qr && fonts ? 'true' : 'false'}>
-      <div className="no-print sticky top-0 z-10 flex flex-wrap items-center justify-center gap-3 border-b border-gold/40 bg-ivory/95 px-4 py-3 text-rosewine shadow-[0_8px_24px_-18px_rgba(70,58,36,0.6)] backdrop-blur">
-        <button type="button" onClick={() => window.print()} className="btn-gold min-h-10 py-1.5 text-sm">
+      <div className="no-print sticky top-0 z-10 flex flex-wrap items-center justify-center gap-3 border-b border-gold/40 bg-night/95 px-4 py-3 text-cream backdrop-blur">
+        <button type="button" onClick={() => window.print()} className="btn btn-gold !min-h-10 !py-1.5 !text-sm">
           <Printer aria-hidden="true" className="size-4" />
           {t.print.savePdf}
         </button>
-        <nav className="flex gap-1 font-ui text-sm" aria-label="Language">
+        <nav className="flex gap-1 text-sm" aria-label="Language">
           {LANGS.map((l) => (
             <Link
               key={l}
               to={`/print?lang=${l}${variant}`}
               lang={l}
               aria-current={l === lang ? 'page' : undefined}
-              className={`rounded-full px-3 py-1.5 transition-colors ${
-                l === lang ? 'bg-rosewine text-ivory' : 'text-forest hover:bg-sage-soft hover:text-rosewine'
-              }`}
+              className={`rounded-full px-3 py-1.5 transition-colors ${l === lang ? 'bg-gold text-night' : 'text-cream/85 hover:bg-gold/15 hover:text-gold-soft'}`}
             >
               {LANG_LABEL[l]}
             </Link>
@@ -92,8 +90,8 @@ function PrintDocument({ weddingOnly }: { weddingOnly: boolean }) {
 
       <CoverPage />
       <InvitePage />
-      {!weddingOnly && day1 && <DayPage day={day1} index={0} label="3" wash="c" />}
-      {day2 && <DayPage day={day2} index={1} label={weddingOnly ? '3' : '4'} wash="b" showDayNo={!weddingOnly} />}
+      {!weddingOnly && day1 && <DayPage day={day1} index={0} label="3" />}
+      {day2 && <DayPage day={day2} index={1} label={weddingOnly ? '3' : '4'} showDayNo={!weddingOnly} />}
       <ClosingPage qr={qr} label={weddingOnly ? '4' : '5'} />
     </div>
   );

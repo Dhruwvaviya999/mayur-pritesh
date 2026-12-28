@@ -2,8 +2,8 @@
 
 A mobile-first wedding invitation (kankotri) in Gujarati, Hindi and English, from the grooms' family (Dubariya parivar) for the two brothers' weddings on 2 and 3 February 2027.
 
-- **`/`**: the welcome page: marigold garlands, lotus, both couples' monograms and the date. Guests tap **Open the invitation** and the music starts.
-- **`/details`**: everything else: countdown, poem, families, the two days' events, venue map, blessings and contacts.
+- **`/`**: the welcome page: a courtyard at dusk with the wordmark, both couples, the date and an unlit brass lamp. Guests tap the lamp to light it; its light opens the invitation and the music starts.
+- **`/details`**: everything else: the letter, the two dates and countdown, the events, the family tree, mosal, blessings, venue map and contacts, with a small dock at the bottom of the screen for getting around.
 - **`/print`**: the same invitation as square pages, used to make the PDF files in `docs/` (not linked from the site).
 - **`/invite-link`**: a hidden page for the hosts to make personal links for each guest.
 
@@ -192,8 +192,8 @@ After deploying, open the site on a phone, inside WhatsApp too, and check the op
 src/data/wedding.ts        all wedding details (edit this)
 src/i18n/                  fixed text in gu / hi / en
 src/pages/                 the four pages: card, details, print, invite-link
-src/components/            welcome page, countdown, events, menu, music button…
-src/assets/svg/            hand-drawn art: botanicals (garlands, lotus, monograms) and ornaments (Ganesh, kalash, diya…)
+src/components/            welcome page (Landing), page transition (Curtain), countdown, details/ (sections and the dock), print/ (PDF pages)
+src/assets/svg/            hand-drawn art: regal (arch, mandala, brass lamp, scalloped edge) and ornaments (Ganesh, toran, kalash, diya…)
 src/styles/                colours and fonts (index.css), plus one CSS file per page area
 public/audio/              wedding-theme.mp3 goes here
 public/images/             optional krishna-radha.png for the details page

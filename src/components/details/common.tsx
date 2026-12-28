@@ -1,120 +1,112 @@
 import type { ReactNode } from 'react';
 import { m } from 'motion/react';
-import { GoldRule, LeafSprig } from '../../assets/svg/botanicals';
+import { AbhlaDivider } from '../../assets/svg/ornaments';
+import { Jhalar } from '../../assets/svg/regal';
 import { useI18n } from '../../i18n';
 
 /*
  * ============================================================================
- *  Layout spec for every section of /details (top and bottom halves alike)
+ *  Layout spec for every section of /details
  * ============================================================================
  *
- *  Section   <section id=… aria-labelledby={`${id}-title`} className={`${SECTION} wash-a fade-t fade-b`}>
- *            Vertical rhythm py-16 · sm:py-20 · md:py-24, safe-area aware side padding.
- *            Alternate wash-a / wash-b / wash-c down the page (one wash per section).
- *  Heading   <SectionHeading id title subtitle? /> is the first thing in every section (the hero
- *            excepted). It renders the h2 with id `${id}-title`.
- *  Columns   TEXT_COL (max 42rem) for prose and lists; GRID_COL (max 64rem) for grids, cards, maps.
- *  Lines     Gold hairlines (<Hairline />, <GoldRule />) separate things: no boxes, no shadows.
- *  Colour    forest headings · rosewine accents and labels · ink body text · gold for rules and ornaments.
- *  Type      Gujarati / Hindi: never letter-spaced or uppercase, line-height ≥ 1.7 for body text.
- *            Latin labels may use `caps-spaced`. Body copy: font-body; labels and buttons: font-ui.
- *  Motion    <FadeIn> for scroll reveals (transform + opacity only; MotionConfig honours reduced motion).
+ *  Band      <Band id tone from> is one full-width section. Tones alternate down the page:
+ *            `wine` / `night` (dark: the show pieces) and `paper` (light: things to read).
+ *            `from` is the tone of the band above; it hangs a scalloped valance over this one.
+ *  Heading   <SectionTitle id title subtitle? tone /> is the first thing in a band (the hero
+ *            excepted). It renders the h2 with id `${id}-title`, which labels the band.
+ *  Columns   TEXT_COL (max 40rem) for prose and lists; WIDE_COL (max 64rem) for grids and cards.
+ *  Colour    on wine:  cream text · gold foil headings · marigold accents
+ *            on paper: ink text · maroon headings · kumkum accents · gold-deep labels
+ *  Type      Gujarati / Hindi: never letter-spaced or uppercase. Display face for names and
+ *            headings only; everything else is the text face.
+ *  Motion    <Reveal> for scroll reveals (transform + opacity only; MotionConfig honours reduced motion).
  */
 
-/** Section box: vertical rhythm plus safe-area side padding. Add a wash and the fades yourself. */
-export const SECTION = 'relative px-[max(1.25rem,var(--safe-l),var(--safe-r))] py-16 sm:py-20 md:py-24';
-/** A text column: max 42rem, centred. */
-export const TEXT_COL = 'mx-auto w-full max-w-[42rem]';
-/** A grid column: max 64rem, centred. */
-export const GRID_COL = 'mx-auto w-full max-w-[64rem]';
+export type Tone = 'wine' | 'night' | 'paper';
+
+/** A text column: max 40rem, centred. */
+export const TEXT_COL = 'mx-auto w-full max-w-[40rem]';
+/** A wide column: max 64rem, centred. */
+export const WIDE_COL = 'mx-auto w-full max-w-[64rem]';
+
+export const isDark = (tone: Tone) => tone !== 'paper';
 
 /** Gentle scroll reveal (falls back to a plain fade with reduced motion). */
-export function FadeIn({ children, className, delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
+export function Reveal({ children, className, delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
   return (
     <m.div
       className={className}
-      initial={{ opacity: 0, y: 18 }}
+      initial={{ opacity: 0, y: 22 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '0px 0px -60px 0px' }}
-      transition={{ duration: 0.6, ease: [0.22, 0.8, 0.24, 1], delay }}
+      viewport={{ once: true, margin: '0px 0px -50px 0px' }}
+      transition={{ duration: 0.7, ease: [0.22, 0.8, 0.24, 1], delay }}
     >
       {children}
     </m.div>
   );
 }
 
-/** Two small leaf sprigs facing each other: the ornament over every heading. */
-export function SprigPair({ className = '' }: { className?: string }) {
+/** One full-width section of the page. `labelledBy` defaults to the id of its <SectionTitle>. */
+export function Band({
+  id,
+  tone,
+  from,
+  labelledBy,
+  className = '',
+  children,
+}: {
+  id: string;
+  tone: Tone;
+  /** Tone of the band above: draws its scalloped edge over the top of this one. */
+  from?: Tone;
+  labelledBy?: string;
+  className?: string;
+  children: ReactNode;
+}) {
   return (
-    <div aria-hidden="true" className={`flex items-end justify-center gap-1 ${className}`}>
-      <LeafSprig flip className="h-8 w-auto -rotate-[18deg] opacity-90" />
-      <span className="mb-1 size-1.5 rotate-45 bg-gold" />
-      <LeafSprig className="h-8 w-auto rotate-[18deg] opacity-90" />
-    </div>
+    <section id={id} aria-labelledby={labelledBy ?? `${id}-title`} className={`band band-${tone} ${className}`}>
+      {from && <Jhalar from={from} />}
+      {children}
+    </section>
   );
 }
 
 /**
- * A gold hairline that fades out at both ends. With `children` (a word or a small ornament) the
- * line parts around it, e.g. `<Hairline>સંગે</Hairline>`; with `diamond` it parts around a gold
- * diamond. Give it a width (`w-40`, `max-w-xs`…) through `className`; it is full width otherwise.
- * Built from spans, so it may sit inside a heading or a paragraph.
+ * Section heading: the title in the display face (gold foil on a dark band, maroon on paper),
+ * a mirror-work divider under it and an optional subtitle.
  */
-export function Hairline({ className = '', children, diamond = false }: { className?: string; children?: ReactNode; diamond?: boolean }) {
-  const mid = children ?? (diamond ? <span className="block size-1.5 shrink-0 rotate-45 bg-gold" /> : null);
-  if (!mid) {
-    return <span aria-hidden="true" className={`block h-px bg-gradient-to-r from-transparent via-gold/70 to-transparent ${className}`} />;
-  }
-  return (
-    <span aria-hidden={children ? undefined : true} className={`flex items-center justify-center gap-3 ${className}`}>
-      <span aria-hidden="true" className="block h-px min-w-6 flex-1 bg-gradient-to-r from-transparent to-gold/75" />
-      {mid}
-      <span aria-hidden="true" className="block h-px min-w-6 flex-1 bg-gradient-to-l from-transparent to-gold/75" />
-    </span>
-  );
-}
-
-/**
- * Section heading (the shared source of truth for every section title): leaf sprigs, the title
- * in forest serif, a gold rule and an optional subtitle in rosewine. `title` may hold markup
- * (e.g. the guest's name in script). `tone` is kept for compatibility; every section is light.
- */
-export function SectionHeading({
+export function SectionTitle({
   id,
   title,
   subtitle,
+  tone,
+  kicker,
   className = '',
 }: {
   id: string;
   title: ReactNode;
   subtitle?: ReactNode;
-  tone?: 'light' | 'dark';
+  tone: Tone;
+  /** A small line above the title. */
+  kicker?: ReactNode;
   className?: string;
 }) {
   const { lang } = useI18n();
-  const en = lang === 'en';
+  const dark = isDark(tone);
   return (
-    <FadeIn className={`mx-auto mb-10 max-w-[42rem] text-center sm:mb-12 md:mb-14 ${className}`}>
-      <SprigPair className="mb-2" />
+    <Reveal className={`mx-auto mb-9 max-w-[40rem] text-center sm:mb-11 ${className}`}>
+      {kicker && <p className={`mb-1 text-[0.98em] font-semibold ${dark ? 'text-marigold' : 'text-kumkum'} ${lang === 'en' ? 'caps-spaced text-[0.78em]' : ''}`}>{kicker}</p>}
       <h2
         id={`${id}-title`}
-        className={`text-balance font-display text-forest ${
-          en ? 'caps-spaced text-[clamp(1.45rem,5vw,2.15rem)] leading-[1.35]' : 'text-[clamp(1.8rem,6.2vw,2.6rem)] leading-[1.6]'
-        }`}
+        className={`text-balance font-display ${
+          lang === 'en' ? 'text-[clamp(1.9rem,7.4vw,2.9rem)] leading-[1.2]' : 'text-[clamp(2rem,8.4vw,3.1rem)] leading-[1.45]'
+        } ${dark ? '' : 'text-maroon'}`}
       >
-        {title}
+        {dark ? <span className="foil">{title}</span> : title}
       </h2>
-      <GoldRule className="mt-3" />
-      {subtitle && (
-        <p
-          className={`mx-auto mt-4 max-w-[34rem] text-pretty text-rosewine/90 ${
-            en ? 'font-latin text-[1.2rem] italic leading-[1.5]' : 'font-body text-[clamp(1rem,3.6vw,1.1rem)] leading-[1.8]'
-          }`}
-        >
-          {subtitle}
-        </p>
-      )}
-    </FadeIn>
+      <AbhlaDivider tone={dark ? 'dark' : 'light'} className={`mx-auto block h-auto w-[min(15rem,70%)] ${lang === 'en' ? 'mt-3' : 'mt-1'}`} />
+      {subtitle && <p className={`mx-auto mt-3 max-w-[32rem] text-pretty ${dark ? 'text-cream/80' : 'text-ink-soft'}`}>{subtitle}</p>}
+    </Reveal>
   );
 }
 
@@ -122,9 +114,5 @@ export function SectionHeading({
 export function DevMissing({ what }: { what: string }) {
   const { t } = useI18n();
   if (!import.meta.env.DEV) return null;
-  return (
-    <p className="mx-auto max-w-xl rounded-2xl border-2 border-dashed border-gold/70 bg-ivory/70 p-4 text-center font-ui text-sm text-rosewine">
-      {t.dev.missingList(what)}
-    </p>
-  );
+  return <p className="mx-auto max-w-xl rounded-2xl border-2 border-dashed border-gold p-4 text-center text-sm">{t.dev.missingList(what)}</p>;
 }

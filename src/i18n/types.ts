@@ -49,19 +49,27 @@ export interface Dict {
     dayN: (n: string) => string;
   };
   card: {
+    /** The call to action under the lamp on the opening page. */
     open: string;
+    /** One small line under it that says what a tap does. */
+    openHint: string;
+    /** Shown in its place once the lamp is lit. */
+    welcome: string;
     guestGeneric: string;
     greeting: string;
     /** Greeting without an honorific, for a guest name that already has one (e.g. "શ્રી ..."). */
     dear: string;
     kuldevi: string;
   };
+  /** The dock at the bottom of the details page: short one-word labels. */
   nav: {
-    menu: string;
-    sections: Record<SectionId, string>;
-    jumpTo: string;
-    /** "Back to the card" link in the menu. */
-    toCard: string;
+    /** Accessible name of the dock. */
+    label: string;
+    top: string;
+    events: string;
+    venue: string;
+    contact: string;
+    language: string;
   };
   hero: {
     countdownTitle: string;
@@ -77,10 +85,6 @@ export interface Dict {
     with: string;
     /** Heading over the two big dates. */
     datesTitle: string;
-    /** Weekday initials, Sunday first, for the column heads of the month calendar. */
-    weekdayInitials: [string, string, string, string, string, string, string];
-    /** The Hindu-calendar line under the month, e.g. "વિક્રમ સંવત ૨૦૮૩ · પોષ". Year already localised. */
-    samvat: (year: string, month: string) => string;
     /** Small link on each date stub: jumps to that day's programme. */
     seeDay: string;
   };
@@ -103,8 +107,8 @@ export interface Dict {
   events: {
     heading: string;
     subheading: string;
-    /** Small hint above the day tabs, between two down arrows. */
-    tapDay: string;
+    /** The tag on the Hast Melap, the ceremony the countdown runs to. */
+    main: string;
     venue: string;
     addToCalendar: string;
     google: string;
@@ -121,6 +125,8 @@ export interface Dict {
     address: string;
     /** Link that opens turn-by-turn directions to the venue. */
     directions: string;
+    /** Label over the strip that shows the way from the home to the hall. */
+    route: string;
   };
   blessings: {
     heading: string;
@@ -129,8 +135,6 @@ export interface Dict {
   familyList: {
     heading: string;
     subheading: string;
-    showAll: (count: string) => string;
-    showLess: string;
     /** Heading over the young ones who welcome the guests ("લિ. સ્વાગતોત્સુક"). */
     welcomers: string;
   };
@@ -143,12 +147,17 @@ export interface Dict {
     heading: string;
     subheading: string;
     call: (number: string) => string;
+    whatsapp: string;
+    /** The message the WhatsApp button starts with. */
+    whatsappText: string;
   };
   footer: {
     /** The maker's credit on the last line, e.g. "Made with love by Dhruw". */
     madeBy: (name: string) => string;
     /** Footer link back to the opening card ("/"). */
     backToCard: string;
+    /** The button that rains marigold petals over the page. */
+    shower: string;
   };
   music: {
     play: string;

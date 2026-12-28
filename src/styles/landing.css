@@ -1,534 +1,340 @@
-/* Landing (route "/") and the ivory page veil. Plain CSS; Tailwind utilities are preferred in components. */
+/* ==================================================================== */
+/*  Page 1: the courtyard at dusk, and the lamp that opens the card      */
+/* ==================================================================== */
 
-/* ------------------------------------------------------------------ */
-/*  Entrance: transform + opacity only, run once on mount             */
-/* ------------------------------------------------------------------ */
-@keyframes land-rise {
-  from {
-    opacity: 0;
-    transform: translate3d(0, 14px, 0);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-@keyframes land-drop {
-  from {
-    opacity: 0;
-    transform: translate3d(0, -9%, 0);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-@keyframes land-bloom {
-  from {
-    opacity: 0;
-    transform: translate3d(0, 6%, 0) scale(0.97);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-@keyframes land-fade {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-.land-in {
-  animation: land-rise 900ms var(--ease-soft) var(--d, 0ms) both;
-}
-.land-drop {
-  transform-origin: 0 0;
-  animation: land-drop 1500ms var(--ease-soft) both;
-}
-.land-bloom {
-  transform-origin: 100% 100%;
-  animation: land-bloom 1600ms var(--ease-soft) 150ms both;
-}
-
-/* Ambient motion (garland sway) waits for load + idle, like the old card (see useWarm). */
-.landing:not([data-ambient]) .anim-garland {
-  animation-play-state: paused;
-}
-
-/* ------------------------------------------------------------------ */
-/*  Drifting petals (components/Petals.tsx: FloatingPetals)            */
-/* ------------------------------------------------------------------ */
-.petal-layer {
-  animation: land-fade 2400ms ease-out both;
-}
-/* A slow tumble on the inner element, so the fall and the flutter don't fight over transform. */
-@keyframes petal-flutter {
-  0%,
-  100% {
-    transform: rotate3d(1, 0.35, 0, 0deg);
-  }
-  50% {
-    transform: rotate3d(1, 0.35, 0, 64deg);
-  }
-}
-.petal-flutter {
-  animation: petal-flutter 3.4s ease-in-out infinite;
-}
-
-/* ------------------------------------------------------------------ */
-/*  CTA                                                               */
-/* ------------------------------------------------------------------ */
-.land-cta .land-arrow {
-  transition: transform 250ms var(--ease-soft);
-}
-.land-cta:hover .land-arrow,
-.land-cta:focus-visible .land-arrow {
-  transform: translate(2px, -2px);
-}
-
-/* Type scale: follows the smaller of width and height, so short wide screens stay in proportion. */
-.invite-names {
-  font-size: clamp(14.5px, min(4.4vw, 2.7vh), 23px);
-}
-.invite-tag {
-  font-size: clamp(17px, min(4.8vw, 2.8vh), 24px);
-}
-.invite-date {
-  font-size: clamp(21px, min(6.4vw, 3.9vh), 34px);
-}
-.invite-mono {
-  height: clamp(66px, 12vh, 118px);
-}
-.invite-ganesh {
-  width: clamp(30px, 5.4vh, 46px);
-  height: clamp(30px, 5.4vh, 46px);
-}
-
-/* Old-style figures, as engraved on a printed card. */
-.figures-old {
-  font-variant-numeric: oldstyle-nums proportional-nums;
-}
-
-/* ------------------------------------------------------------------ */
-/*  Page veil (components/Curtain.tsx)                                */
-/* ------------------------------------------------------------------ */
-/* The veil is mounted only while in use, so it runs on keyframes (transitions don't fire on mount). */
-@keyframes veil-in {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-@keyframes veil-out {
-  from {
-    opacity: 1;
-  }
-  to {
-    opacity: 0;
-  }
-}
-@keyframes veil-mark-in {
-  from {
-    opacity: 0;
-    transform: scale(0.94);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-@keyframes veil-mark-out {
-  from {
-    opacity: 1;
-    transform: none;
-  }
-  to {
-    opacity: 0;
-    transform: scale(1.04);
-  }
-}
-/* The paper and the mark are separate layers, so the mark can outlive the paper as it flies. */
-.veil[data-phase='cover'] .veil-bg {
-  animation: veil-in var(--veil-in, 520ms) var(--ease-soft) both;
-}
-.veil[data-phase='reveal'] .veil-bg {
-  animation: veil-out var(--veil-out, 650ms) ease-in-out both;
-}
-/* Settles before the veil lifts, so the flight starts from a still mark. */
-.veil[data-phase='cover']:not([data-handoff]) .veil-mark {
-  animation: veil-mark-in 500ms var(--ease-soft) 60ms both;
-}
-/* No landing spot on the new page: the mark simply fades away. */
-.veil[data-phase='reveal']:not([data-fly]) .veil-mark {
-  animation: veil-mark-out 420ms ease-in both;
-}
-/* Flying: the rings, rule and words melt away; only the monogram travels (Curtain.tsx). */
-.veil[data-fly] .veil-trim {
-  animation: veil-out 300ms ease-out both;
-}
-
-/* ------------------------------------------------------------------ */
-/*  Landing layout                                                    */
-/* ------------------------------------------------------------------ */
-/* The stage clears the language chip above and the music disc below. */
-.land-stage {
-  padding: max(66px, calc(var(--safe-t) + 56px)) 16px max(28px, calc(var(--safe-b) + 20px));
-}
-
-/* Corners. The garland's strings scale with the box width (GarlandCorner). */
-.land-garland-l {
-  width: min(50vw, 330px);
-  height: 46vh;
-}
-.land-garland-r {
-  width: min(18vw, 220px);
-  height: 34vh;
-  transform-origin: 100% 0;
-}
-.land-lotus {
-  right: -9vw;
-  bottom: -1.5vh;
-  width: min(54vw, 28vh, 330px);
-}
-.land-sprig {
-  width: min(18vw, 12vh, 110px);
-  height: min(28vw, 18vh, 170px);
-}
-
-.land-lang {
-  right: 0;
-  padding-top: max(12px, var(--safe-t));
-  padding-right: max(12px, var(--safe-r));
-}
-
-/* Short phones (e.g. 360 x 640): a smaller lotus, and Ganesh steps aside to give the card room. */
-@media (max-width: 767px) and (max-height: 720px) {
-  .land-lotus {
-    width: min(48vw, 25vh, 330px);
-  }
-  /* Shorter strings, so the longest bell stays above the names. */
-  .land-garland-l {
-    width: min(42vw, 330px);
-  }
-}
-
-@media (min-width: 768px) {
-  .land-stage {
-    padding-block: max(48px, calc(var(--safe-t) + 40px));
-  }
-  .land-garland-l {
-    width: min(30vw, 330px);
-  }
-  .land-lotus {
-    right: -6vw;
-    width: min(36vw, 50vh, 460px);
-  }
-  .land-sprig {
-    width: min(8vw, 14vh, 130px);
-    height: min(12vw, 21vh, 200px);
-  }
-  /* Sit just inside the right-hand garland rather than on top of its leaves. */
-  .land-lang {
-    right: calc(min(18vw, 220px) + 4px);
-  }
-}
-@media (min-width: 1024px) {
-  .land-garland-l {
-    width: min(26vw, 340px);
-  }
-}
-@media (min-width: 1280px) {
-  .land-lotus {
-    right: -2vw;
-  }
-}
-/* Big screens: the strings are capped in width, so grow the whole corner instead (the `scale`
-   property composes with the entrance transform). */
-@media (min-width: 1600px) and (min-height: 860px) {
-  .land-garland-l,
-  .land-garland-r {
-    scale: 1.25;
-  }
-  .land-lang {
-    right: calc(220px * 1.25 + 4px);
-  }
-}
-
-/* ------------------------------------------------------------------ */
-/*  The invitation card (components/Landing.tsx)                      */
-/* ------------------------------------------------------------------ */
-@keyframes invite-in {
-  from {
-    opacity: 0;
-    transform: translate3d(0, 22px, 0) scale(0.97);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-@keyframes invite-lift {
-  to {
-    transform: scale(1.025);
-  }
-}
-
-/* A gate-fold card: portrait, grows past 5:7 only if its words need the room. */
-.invite {
-  display: grid;
-  width: min(88vw, 400px);
-  aspect-ratio: 5 / 7;
-  border-radius: 14px;
-  perspective: 1500px;
-  box-shadow:
-    0 2px 4px -2px rgba(70, 45, 15, 0.18),
-    0 14px 26px -14px rgba(70, 45, 15, 0.3),
-    0 40px 70px -36px rgba(70, 45, 15, 0.45);
-  animation: invite-in 1000ms var(--ease-soft) 80ms both;
-}
-.invite[data-open] {
-  animation: invite-lift 950ms var(--ease-page) both;
-}
-
-.invite-face {
-  display: grid;
-  border-radius: 14px;
-}
-
-/* Paper: warm ivory, a breath of blush at the head and sage at the foot. */
-.invite-paper {
-  justify-content: center;
-  padding-block: clamp(26px, 5.2vh, 46px);
-  border-radius: 14px;
-  background:
-    radial-gradient(120% 55% at 50% -8%, rgba(244, 217, 212, 0.42), transparent 62%),
-    radial-gradient(120% 50% at 50% 108%, rgba(156, 196, 179, 0.3), transparent 60%),
-    #fffbf4;
-}
-
-/* The fold: a hair of gold at the head and foot of the centre line, where the doors meet. */
-.invite-face::before,
-.invite-face::after {
-  content: '';
-  position: absolute;
-  left: 50%;
-  width: 1px;
-  height: 22px;
-  translate: -0.5px 0;
-  pointer-events: none;
-}
-.invite-face::before {
-  top: 0;
-  background: linear-gradient(to bottom, var(--color-gold), transparent);
-}
-.invite-face::after {
-  bottom: 0;
-  background: linear-gradient(to top, var(--color-gold), transparent);
-}
-
-/* A slow glint of gold foil across the card now and then: an invitation to touch it. */
-@keyframes invite-glint {
-  0% {
-    transform: translateX(0) skewX(-14deg);
-  }
-  22%,
-  100% {
-    transform: translateX(560%) skewX(-14deg);
-  }
-}
-.invite-glint::after {
-  content: '';
-  position: absolute;
-  top: -10%;
-  bottom: -10%;
-  left: -40%;
-  width: 30%;
-  background: linear-gradient(90deg, transparent, rgba(255, 244, 214, 0.5) 45%, rgba(255, 252, 240, 0.7) 50%, rgba(255, 244, 214, 0.5) 55%, transparent);
-  transform: translateX(0) skewX(-14deg);
-}
-.landing[data-ambient] .invite-glint::after {
-  animation: invite-glint 7s ease-in-out 400ms infinite;
-}
-
-/* The inside: warm paper, a glow as the doors part, and the veil's mark. */
-.invite-inside {
-  background:
-    radial-gradient(90% 70% at 50% 45%, #fffdf7, #f8efe0 80%),
-    #fbf4e8;
-}
-.invite-glow {
-  opacity: 0;
-  background: radial-gradient(60% 45% at 50% 44%, rgba(255, 232, 178, 0.75), rgba(255, 232, 178, 0) 100%);
-}
-.invite-mark {
-  opacity: 0;
-}
-@keyframes invite-mark-in {
-  from {
-    opacity: 0;
-    transform: scale(0.9);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-.invite[data-open] .invite-glow {
-  animation: land-fade 900ms ease-out 150ms both;
-}
-.invite[data-open] .invite-mark {
-  animation: invite-mark-in 760ms var(--ease-soft) 140ms both;
-}
-
-/* Doors: one half of the front each, hinged at the card's outer edge; a paper back behind each. */
-.invite-door {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 50%;
+.landing {
+  position: relative;
+  isolation: isolate;
   overflow: hidden;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-  will-change: transform;
-  animation-duration: var(--open-ms, 1300ms);
-  animation-timing-function: cubic-bezier(0.62, 0.02, 0.22, 1);
-  animation-fill-mode: both;
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  color: var(--color-cream);
+  background:
+    var(--jaali),
+    radial-gradient(95% 50% at 50% 84%, rgba(150, 34, 56, 0.6) 0%, rgba(150, 34, 56, 0) 72%),
+    radial-gradient(130% 90% at 50% 28%, #5a1121 0%, #3c0a16 55%, #23050c 100%);
 }
-.invite-door-l {
-  left: 0;
-  transform-origin: 0 50%;
-  border-radius: 14px 0 0 14px;
-}
-.invite-door-r {
-  right: 0;
-  transform-origin: 100% 50%;
-  border-radius: 0 14px 14px 0;
-}
-/* The whole front, cut to the door's half. Its entrance has already played. */
-.invite-door-face {
+
+/* ---- decorative layers ---- */
+.land-mandala {
   position: absolute;
-  top: 0;
-  bottom: 0;
-  display: grid;
-  width: 200%;
+  z-index: 1;
+  left: 50%;
+  top: 33%;
+  width: min(165vw, 820px);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  color: rgba(217, 169, 63, 0.17);
+  animation: spin-slow 180s linear infinite;
 }
-.invite-door-l .invite-door-face {
-  left: 0;
-}
-.invite-door-r .invite-door-face {
-  right: 0;
-}
-.invite-door .land-in {
-  animation: none;
-}
-.invite-door-back {
-  background: #f7eddc;
-  box-shadow:
-    inset 0 0 0 9px #f7eddc,
-    inset 0 0 0 10px rgba(199, 154, 59, 0.5);
-}
-
-@keyframes door-l {
-  from {
-    transform: rotateY(0deg);
-  }
-  to {
-    transform: rotateY(-172deg);
-  }
-}
-@keyframes door-r {
-  from {
-    transform: rotateY(0deg);
-  }
-  to {
-    transform: rotateY(172deg);
-  }
-}
-/* The back turns with the door, flipped to face the other way about the door's own middle. */
-@keyframes door-l-back {
-  from {
-    transform: rotateY(0deg) translateX(100%) rotateY(180deg);
-  }
-  to {
-    transform: rotateY(-172deg) translateX(100%) rotateY(180deg);
-  }
-}
-@keyframes door-r-back {
-  from {
-    transform: rotateY(0deg) translateX(-100%) rotateY(180deg);
-  }
-  to {
-    transform: rotateY(172deg) translateX(-100%) rotateY(180deg);
-  }
-}
-.invite-door-l.invite-door-front {
-  animation-name: door-l;
-}
-.invite-door-r.invite-door-front {
-  animation-name: door-r;
-  animation-delay: 40ms;
-}
-.invite-door-l.invite-door-back {
-  animation-name: door-l-back;
-}
-.invite-door-r.invite-door-back {
-  animation-name: door-r-back;
-  animation-delay: 40ms;
-}
-
-/* Light: a door darkens as it turns from the viewer, and brightens again as it lies open. */
-.invite-shade {
+.land-stars {
   position: absolute;
   inset: 0;
+  z-index: 1;
   pointer-events: none;
-  animation-duration: var(--open-ms, 1300ms);
-  animation-timing-function: linear;
-  animation-fill-mode: both;
 }
-.invite-door-l .invite-shade {
-  background: linear-gradient(to left, rgba(70, 42, 12, 0.34), rgba(70, 42, 12, 0.12));
+.land-star {
+  position: absolute;
+  color: var(--color-gold-soft);
+  animation: twinkle 3s ease-in-out infinite;
 }
-.invite-door-r .invite-shade {
-  background: linear-gradient(to right, rgba(70, 42, 12, 0.34), rgba(70, 42, 12, 0.12));
+.land-toran {
+  position: absolute;
+  inset: var(--safe-t) 0 auto 0;
+  z-index: 3;
+  filter: drop-shadow(0 6px 7px rgba(0, 0, 0, 0.5));
 }
-@keyframes shade-front {
-  0% {
-    opacity: 0;
-  }
-  45%,
-  100% {
-    opacity: 1;
-  }
+.land-lantern {
+  position: absolute;
+  z-index: 3;
+  top: calc(var(--safe-t) + 72px);
+  height: clamp(74px, 14vh, 128px);
+  aspect-ratio: 40 / 132;
 }
-@keyframes shade-back {
-  0%,
-  50% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0.2;
-  }
+.land-lantern-l {
+  left: max(12px, 5.5vw);
 }
-.invite-door-front .invite-shade {
-  animation-name: shade-front;
-}
-.invite-door-back .invite-shade {
-  animation-name: shade-back;
+.land-lantern-r {
+  right: max(12px, 5.5vw);
+  height: clamp(62px, 11.5vh, 104px);
 }
 
-@media (min-width: 768px) {
-  .invite {
-    width: 420px;
+/* ---- layout ---- */
+.land-body {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(6px, 2vh, 22px);
+  padding: calc(var(--safe-t) + 64px + clamp(8px, 2.6vh, 30px)) max(20px, var(--safe-l), var(--safe-r)) calc(var(--safe-b) + 14px);
+  text-align: center;
+}
+
+.land-cover {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 34rem;
+  margin-block: auto;
+}
+.land-ganesh {
+  width: clamp(52px, 9vh, 88px);
+  height: clamp(52px, 9vh, 88px);
+}
+.land-invocation {
+  margin-top: 2px;
+  font-size: clamp(0.84rem, 3.6vw, 1.02rem);
+  line-height: 1.6;
+  color: rgba(243, 220, 155, 0.9);
+}
+.land-word {
+  margin-top: clamp(0px, 0.6vh, 8px);
+  font-size: clamp(3.1rem, min(17.5vw, 11.5vh), 6.4rem);
+  line-height: 1.22;
+}
+:lang(en) .land-word {
+  font-style: italic;
+  font-size: clamp(2.9rem, min(15.5vw, 10.5vh), 5.8rem);
+  line-height: 1.15;
+}
+.land-couples {
+  margin-top: clamp(0px, 0.5vh, 8px);
+  font-size: clamp(1.5rem, min(7.6vw, 4.7vh), 2.5rem);
+  line-height: 1.5;
+  color: var(--color-cream);
+  text-shadow: 0 2px 0 rgba(20, 2, 6, 0.55);
+}
+:lang(en) .land-couples {
+  font-size: clamp(1.4rem, min(7vw, 4.4vh), 2.3rem);
+  line-height: 1.35;
+}
+.land-couple {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.42em;
+  margin: 0;
+}
+.land-rings {
+  width: 0.92em;
+  height: auto;
+  flex: none;
+  color: var(--color-marigold);
+}
+
+/* the date on a small plaque, like the scroll on the printed card */
+.land-date {
+  position: relative;
+  margin-top: clamp(8px, 1.6vh, 18px);
+  padding: 0.28em 1.25em 0.2em;
+  border: 1px solid rgba(217, 169, 63, 0.8);
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: clamp(0.95rem, 4vw, 1.14rem);
+  line-height: 1.6;
+  color: var(--color-gold-soft);
+  background: rgba(35, 5, 12, 0.45);
+}
+.land-date::before,
+.land-date::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  rotate: 45deg;
+  translate: 0 -50%;
+  background: var(--color-gold);
+}
+.land-date::before {
+  left: -4px;
+}
+.land-date::after {
+  right: -4px;
+}
+
+/* the guest's name, written on the line as it is on the card's envelope */
+.land-guest {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: clamp(8px, 1.7vh, 18px);
+  max-width: 20rem;
+  line-height: 1.5;
+}
+.land-guest-greet {
+  font-size: clamp(0.84rem, 3.5vw, 0.98rem);
+  color: rgba(248, 235, 208, 0.75);
+}
+.land-guest-name {
+  padding: 0 0.9em 0.05em;
+  border-bottom: 1px dashed rgba(217, 169, 63, 0.75);
+  font-weight: 600;
+  font-size: clamp(1.08rem, 4.7vw, 1.36rem);
+  color: #fff6de;
+  text-wrap: balance;
+}
+
+/* ---- the lamp ---- */
+.land-lamp {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+.land-halo {
+  position: absolute;
+  left: 50%;
+  top: clamp(26px, 4.4vh, 40px);
+  width: min(170vw, 780px);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(closest-side, rgba(255, 226, 150, 0.6), rgba(245, 166, 35, 0.26) 34%, rgba(245, 166, 35, 0.08) 58%, rgba(245, 166, 35, 0) 72%);
+  opacity: 0;
+  scale: 0.2;
+  transition:
+    opacity 0.9s ease-out,
+    scale 1.7s var(--ease-soft);
+}
+.landing[data-lit] .land-halo {
+  opacity: 1;
+  scale: 1;
+}
+.lamp-btn {
+  position: relative;
+  display: block;
+  width: clamp(112px, 19vh, 170px);
+  aspect-ratio: 200 / 190;
+  padding: 0;
+  border: 0;
+  background: none;
+  border-radius: 24px;
+  transition: transform 0.3s var(--ease-soft);
+}
+.lamp-btn:active {
+  transform: scale(0.97);
+}
+.lamp-svg {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 10px 10px rgba(0, 0, 0, 0.55));
+}
+/* a ring of light that keeps inviting the tap, until the lamp is lit */
+.lamp-ring {
+  position: absolute;
+  left: 50%;
+  top: 30%;
+  width: 62%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  border: 1.5px solid rgba(243, 220, 155, 0.9);
+  animation: lamp-ring 2.2s ease-out infinite;
+}
+.landing[data-lit] .lamp-ring {
+  display: none;
+}
+@keyframes lamp-ring {
+  0% {
+    scale: 0.35;
+    opacity: 0.95;
+  }
+  100% {
+    scale: 1.5;
+    opacity: 0;
   }
 }
-@media (max-height: 640px) {
-  .invite-ganesh {
+
+.deepak-flame {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  opacity: 0;
+  transform: scale(0.15);
+  transition:
+    opacity 0.3s ease-out,
+    transform 0.75s cubic-bezier(0.3, 1.7, 0.5, 1);
+}
+svg[data-lit] .deepak-flame {
+  opacity: 1;
+  transform: none;
+}
+.deepak-flicker {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: flicker 1.5s ease-in-out infinite;
+}
+
+.land-hint {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 2px 0 0;
+}
+.land-hint-main {
+  font-size: clamp(1.3rem, 5.8vw, 1.75rem);
+  line-height: 1.5;
+  color: var(--color-gold-soft);
+  text-shadow: 0 2px 0 rgba(20, 2, 6, 0.6);
+}
+:lang(en) .land-hint-main {
+  font-style: italic;
+}
+.land-hint-sub {
+  font-size: clamp(0.84rem, 3.5vw, 0.98rem);
+  line-height: 1.5;
+  color: rgba(248, 235, 208, 0.78);
+  transition: opacity 0.4s;
+}
+.landing[data-lit] .land-hint-sub {
+  opacity: 0;
+}
+
+/* ---- the dusk over the courtyard ---- */
+.land-dim {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  background: radial-gradient(70% 36% at 50% 88%, rgba(10, 1, 3, 0.05), rgba(10, 1, 3, 0.26) 80%);
+  transition: opacity 1.5s ease-out;
+}
+.landing[data-lit] .land-dim {
+  opacity: 0;
+}
+
+/* short phones: the lamp and the language chip must stay on the first screen */
+@media (max-height: 680px) {
+  .land-ganesh,
+  .land-hint-sub {
     display: none;
+  }
+}
+@media (max-height: 590px) {
+  .land-lantern,
+  .land-invocation {
+    display: none;
+  }
+}
+/* phones held sideways: the cover on the left, the lamp on the right */
+@media (max-height: 480px) and (orientation: landscape) {
+  .land-body {
+    flex-direction: row;
+    padding-top: calc(var(--safe-t) + 60px);
+  }
+  .land-lamp {
+    width: 42%;
   }
 }

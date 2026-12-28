@@ -28,29 +28,21 @@ export const hi: Dict = {
     dayN: (n) => `दिन ${n}`,
   },
   card: {
-    open: 'निमंत्रण खोलें',
+    open: 'दीप प्रज्वलित करें',
+    openHint: 'दीप को छूते ही निमंत्रण खुलेगा',
+    welcome: 'पधारिए',
     guestGeneric: 'प्रिय स्नेहीजन',
     greeting: 'प्रिय',
     dear: 'प्रिय',
     kuldevi: 'कुलदेवी',
   },
   nav: {
-    menu: 'मेनू',
-    sections: {
-      hero: 'शुभ विवाह',
-      invitation: 'स्नेह निमंत्रण',
-      dates: 'मंगल दिवस',
-      families: 'परिवार',
-      events: 'मधुर अवसर',
-      venue: 'विवाह स्थल',
-      mameru: 'मोसाल के वधामणा',
-      blessings: 'दिव्य आशीष',
-      family: 'स्नेहाधीन',
-      gallery: 'यादगार पल',
-      contact: 'निमंत्रक',
-    },
-    jumpTo: 'भाग चुनें',
-    toCard: 'कंकोत्री पर वापस',
+    label: 'त्वरित मेनू',
+    top: 'निमंत्रण',
+    events: 'प्रसंग',
+    venue: 'स्थल',
+    contact: 'संपर्क',
+    language: 'भाषा',
   },
   hero: {
     countdownTitle: 'हस्त मेलाप में अब बस',
@@ -64,8 +56,6 @@ export const hi: Dict = {
     scroll: 'जानकारी के लिए नीचे देखें',
     with: 'संग',
     datesTitle: 'मंगल दिवस',
-    weekdayInitials: ['र', 'सो', 'मं', 'बु', 'गु', 'शु', 'श'],
-    samvat: (year, month) => `विक्रम संवत ${year} · ${month}`,
     seeDay: 'कार्यक्रम देखें',
   },
   poem: {
@@ -85,7 +75,7 @@ export const hi: Dict = {
   events: {
     heading: 'मांगलिक प्रसंग',
     subheading: 'दो दिन, अनेक मंगल पल',
-    tapDay: 'यहाँ क्लिक करें',
+    main: 'मुख्य विधि',
     venue: 'स्थल',
     addToCalendar: 'कैलेंडर में जोड़ें',
     google: 'Google Calendar',
@@ -101,6 +91,7 @@ export const hi: Dict = {
     loadingMap: 'नक्शा लोड हो रहा है…',
     address: 'पता',
     directions: 'रास्ता देखें',
+    route: 'बारात का मार्ग',
   },
   blessings: {
     heading: 'दिव्य आशीष',
@@ -109,8 +100,6 @@ export const hi: Dict = {
   familyList: {
     heading: 'स्नेहाधीन',
     subheading: 'आपके आने की राह देखता पूरा परिवार',
-    showAll: (count) => `सभी ${count} नाम देखें`,
-    showLess: 'कम दिखाएँ',
     welcomers: 'स्वागतोत्सुक',
   },
   gallery: {
@@ -122,10 +111,13 @@ export const hi: Dict = {
     heading: 'निमंत्रक',
     subheading: 'किसी भी जानकारी के लिए बेझिझक संपर्क करें',
     call: (n) => `फ़ोन करें: ${n}`,
+    whatsapp: 'WhatsApp करें',
+    whatsappText: 'जय श्री कृष्ण 🙏',
   },
   footer: {
     madeBy: (name) => `स्नेह से बनाया: ${name}`,
     backToCard: 'कंकोत्री पर वापस',
+    shower: 'नवदंपति पर फूल बरसाएँ',
   },
   music: {
     play: 'संगीत चालू करें',

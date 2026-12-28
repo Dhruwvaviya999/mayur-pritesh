@@ -47,9 +47,9 @@ function weddingMeta(): Plugin {
  */
 function preloadCardFonts(): Plugin {
   const wanted = [
-    /noto-serif-gujarati-gujarati-400-normal-[\w-]+\.woff2$/,
-    /noto-serif-gujarati-gujarati-600-normal-[\w-]+\.woff2$/,
-    /cormorant-garamond-latin-600-normal-[\w-]+\.woff2$/,
+    /shrikhand-gujarati-400-normal-[\w-]+\.woff2$/,
+    /rasa-gujarati-400-normal-[\w-]+\.woff2$/,
+    /rasa-gujarati-600-normal-[\w-]+\.woff2$/,
   ];
   let base = '/';
   return {

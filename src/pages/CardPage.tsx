@@ -1,6 +1,6 @@
 import { Landing } from '../components/Landing';
 
-/** Route "/": the watercolour landing with the "open invitation" button. */
+/** Route "/": the courtyard at dusk and the lamp that opens the invitation. */
 export default function CardPage() {
   return <Landing />;
 }

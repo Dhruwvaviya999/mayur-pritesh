@@ -1,60 +1,59 @@
-import { ArrowLeft } from 'lucide-react';
-import { GoldRule } from '../../assets/svg/botanicals';
+import { useState } from 'react';
+import { ArrowLeft, Flower2 } from 'lucide-react';
+import { Kalash } from '../../assets/svg/ornaments';
+import { Jhalar, Mandala, Rule } from '../../assets/svg/regal';
 import { wedding } from '../../data/wedding';
 import { useI18n } from '../../i18n';
-import { CoupleMark } from '../CoupleMark';
 import { usePageTransition } from '../Curtain';
+import { Petals } from '../Petals';
+import { Reveal } from './common';
 
 /**
- * The end of the card: monogram, the closing line, a quiet "back to the card" link and the
- * fine print. Bottom padding (in .footer-end) keeps the last line clear of the floating menu
- * and music discs.
+ * The last strip of the card: the verse of welcome, the family's "hearty welcome" in foil, a
+ * button that rains marigold petals for the couples, the way back to the cover and the credit.
  */
 export function Footer() {
-  const { t, L, lines, lang, date, coupleText } = useI18n();
+  const { t, L, lines, lang } = useI18n();
   const go = usePageTransition();
+  const [showers, setShowers] = useState(0);
+  const madeBy = L(wedding.madeBy);
 
   return (
-    <footer className="footer-end fade-t relative overflow-hidden pt-16 text-center sm:pt-20">
-      {/* the fold: gold hairline with a diamond */}
-      <div aria-hidden="true" className="absolute inset-x-0 top-0 flex items-center">
-        <span className="h-px flex-1 bg-gradient-to-r from-gold/0 via-gold/60 to-gold/90" />
-        <span className="mx-2 size-2 rotate-45 border border-gold bg-ivory" />
-        <span className="h-px flex-1 bg-gradient-to-l from-gold/0 via-gold/60 to-gold/90" />
+    <footer className="band band-night footer">
+      <Jhalar from="paper" />
+      <div aria-hidden="true" className="footer-mandala">
+        <Mandala className="block size-full" />
       </div>
 
-      <div aria-hidden="true">
-        <CoupleMark className="mx-auto block h-20 w-auto max-w-[80%] sm:h-24" />
-      </div>
-      {/* the verse and the welcome from the card's last strip */}
-      <div className={`mx-auto mt-6 max-w-[40rem] px-6 text-ink/80 ${lang === 'en' ? 'font-latin text-[1.15rem] italic leading-[1.5]' : 'font-body text-[clamp(0.98rem,3.8vw,1.08rem)] leading-[1.9]'}`}>
-        {lines(wedding.farewell.lines).map((line) => (
-          <p key={line} className="text-balance">
-            {line}
+      <div className="relative mx-auto max-w-[40rem] text-center">
+        <Reveal>
+          <Kalash className="mx-auto block h-24 w-auto" />
+          <div className={`mt-5 space-y-1 text-pretty text-cream/85 ${lang === 'en' ? 'italic' : ''}`}>
+            {lines(wedding.farewell.lines).map((line) => (
+              <p key={line}>{line}</p>
+            ))}
+          </div>
+          <Rule className="mx-auto my-6 w-44 text-gold" />
+          <p className={`text-balance font-display ${lang === 'en' ? 'text-[clamp(1.6rem,6.4vw,2.3rem)] leading-[1.25]' : 'text-[clamp(1.6rem,6.8vw,2.4rem)] leading-[1.55]'}`}>
+            <span className="foil">{L(wedding.farewell.welcome)}</span>
           </p>
-        ))}
-      </div>
-      <p className={`mx-auto mt-5 max-w-[36rem] px-6 font-display text-[clamp(1.3rem,4.6vw,1.8rem)] text-rosewine ${lang === 'en' ? 'leading-[1.35]' : 'leading-[1.75]'} text-balance`}>
-        {L(wedding.farewell.welcome)}
-      </p>
+        </Reveal>
 
-      <GoldRule className="mt-9" />
+        <Reveal className="mt-8 flex flex-col items-center gap-3">
+          <button type="button" className="btn btn-gold" onClick={() => setShowers((n) => n + 1)}>
+            <Flower2 aria-hidden="true" className="size-[1.15em]" strokeWidth={1.8} />
+            {t.footer.shower}
+          </button>
+          <button type="button" className="btn btn-line !min-h-11 !text-[0.95em]" onClick={() => go('/')}>
+            <ArrowLeft aria-hidden="true" className="size-[1.1em]" strokeWidth={1.8} />
+            {t.footer.backToCard}
+          </button>
+        </Reveal>
 
-      <div className="mt-5 px-6">
-        <ul className="flex flex-col items-center">
-          <li>
-            <button type="button" onClick={() => go('/')} className="q-link">
-              <ArrowLeft aria-hidden="true" />
-              {t.footer.backToCard}
-            </button>
-          </li>
-        </ul>
+        {madeBy && <p className="mt-9 text-[0.9em] text-cream/60">{t.footer.madeBy(madeBy)}</p>}
       </div>
 
-      <p className="mt-8 px-6 font-body text-[0.9rem] leading-(--lh-body) text-ink/55">
-        {coupleText()} · {date(wedding.weddingDate, 'short')}
-      </p>
-      {L(wedding.madeBy) && <p className="mt-2 px-6 font-body text-[0.85rem] leading-(--lh-body) text-gold-deep">{t.footer.madeBy(L(wedding.madeBy))}</p>}
+      {showers > 0 && <Petals key={showers} count={34} duration={3000} />}
     </footer>
   );
 }

@@ -21,29 +21,21 @@ export const en: Dict = {
     dayN: (n) => `Day ${n}`,
   },
   card: {
-    open: 'Open Invitation',
+    open: 'Light the lamp',
+    openHint: 'Tap the lamp to open the invitation',
+    welcome: 'Welcome',
     guestGeneric: 'Dear Family & Friends',
     greeting: 'Dear',
     dear: 'Dear',
     kuldevi: 'Kuldevi',
   },
   nav: {
-    menu: 'Menu',
-    sections: {
-      hero: 'Shubh Vivah',
-      invitation: 'Invitation',
-      dates: 'Save the Dates',
-      families: 'The Families',
-      events: 'Celebrations',
-      venue: 'Venue',
-      mameru: 'Mosal',
-      blessings: 'Blessings',
-      family: 'With Love From',
-      gallery: 'Moments',
-      contact: 'Contact',
-    },
-    jumpTo: 'Jump to a section',
-    toCard: 'Back to the card',
+    label: 'Quick menu',
+    top: 'Invite',
+    events: 'Events',
+    venue: 'Venue',
+    contact: 'Contact',
+    language: 'Language',
   },
   hero: {
     countdownTitle: 'Counting down to the Hast Melap',
@@ -57,8 +49,6 @@ export const en: Dict = {
     scroll: 'Scroll for details',
     with: 'with',
     datesTitle: 'Save the Dates',
-    weekdayInitials: ['S', 'M', 'T', 'W', 'T', 'F', 'S'],
-    samvat: (year, month) => `Vikram Samvat ${year} · ${month}`,
     seeDay: 'See the programme',
   },
   poem: {
@@ -78,7 +68,7 @@ export const en: Dict = {
   events: {
     heading: 'The Celebrations',
     subheading: 'Two days of rituals, music and blessings',
-    tapDay: 'Click here',
+    main: 'The main ceremony',
     venue: 'Venue',
     addToCalendar: 'Add to calendar',
     google: 'Google Calendar',
@@ -94,6 +84,7 @@ export const en: Dict = {
     loadingMap: 'Loading map…',
     address: 'Address',
     directions: 'Directions',
+    route: "The jaan's route",
   },
   blessings: {
     heading: 'Divine Blessings',
@@ -102,8 +93,6 @@ export const en: Dict = {
   familyList: {
     heading: 'With Love From',
     subheading: 'The whole family looks forward to welcoming you',
-    showAll: (count) => `Show all ${count} names`,
-    showLess: 'Show less',
     welcomers: 'Eager to Welcome You',
   },
   gallery: {
@@ -115,10 +104,13 @@ export const en: Dict = {
     heading: 'Contact',
     subheading: 'For anything at all, please call us',
     call: (n) => `Call ${n}`,
+    whatsapp: 'WhatsApp',
+    whatsappText: 'Jai Shri Krishna 🙏',
   },
   footer: {
     madeBy: (name) => `Made with love by ${name}`,
     backToCard: 'Back to the card',
+    shower: 'Shower the couples with flowers',
   },
   music: {
     play: 'Play music',

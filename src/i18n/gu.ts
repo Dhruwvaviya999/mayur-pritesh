@@ -28,29 +28,21 @@ export const gu: Dict = {
     dayN: (n) => `દિવસ ${n}`,
   },
   card: {
-    open: 'આમંત્રણ ખોલો',
+    open: 'દીવો પ્રગટાવો',
+    openHint: 'દીવાને સ્પર્શ કરો, આમંત્રણ ખુલશે',
+    welcome: 'ભલે પધાર્યા',
     guestGeneric: 'સ્નેહી સ્વજન શ્રી',
     greeting: 'સ્નેહી શ્રી',
     dear: 'સ્નેહી',
     kuldevi: 'કુળદેવી',
   },
   nav: {
-    menu: 'મેનુ',
-    sections: {
-      hero: 'શુભ વિવાહ',
-      invitation: 'સ્નેહી શ્રી',
-      dates: 'મંગલ દિવસો',
-      families: 'પરિવાર',
-      events: 'મધુર અવસરો',
-      venue: 'લગ્ન સ્થળ',
-      mameru: 'મોસાળનાં વધામણાં',
-      blessings: 'દિવ્ય આશીષ',
-      family: 'સ્નેહાધિન',
-      gallery: 'યાદગાર પળો',
-      contact: 'નિમંત્રક',
-    },
-    jumpTo: 'વિભાગ પસંદ કરો',
-    toCard: 'કંકોતરી પર પાછા',
+    label: 'ઝડપી મેનુ',
+    top: 'આમંત્રણ',
+    events: 'પ્રસંગો',
+    venue: 'સ્થળ',
+    contact: 'સંપર્ક',
+    language: 'ભાષા',
   },
   hero: {
     countdownTitle: 'હસ્ત મેળાપને હવે બાકી',
@@ -64,8 +56,6 @@ export const gu: Dict = {
     scroll: 'વિગતો માટે નીચે જુઓ',
     with: 'સંગે',
     datesTitle: 'મંગલ દિવસો',
-    weekdayInitials: ['ર', 'સો', 'મં', 'બુ', 'ગુ', 'શુ', 'શ'],
-    samvat: (year, month) => `વિક્રમ સંવત ${year} · ${month}`,
     seeDay: 'કાર્યક્રમ જુઓ',
   },
   poem: {
@@ -85,7 +75,7 @@ export const gu: Dict = {
   events: {
     heading: 'માંગલિક પ્રસંગો',
     subheading: 'બે દિવસ, અનેક મંગલ પળો',
-    tapDay: 'અહીં ક્લિક કરો',
+    main: 'મુખ્ય વિધિ',
     venue: 'સ્થળ',
     addToCalendar: 'કેલેન્ડરમાં ઉમેરો',
     google: 'Google Calendar',
@@ -101,6 +91,7 @@ export const gu: Dict = {
     loadingMap: 'નકશો લોડ થઈ રહ્યો છે…',
     address: 'સરનામું',
     directions: 'રસ્તો જુઓ',
+    route: 'જાનનો માર્ગ',
   },
   blessings: {
     heading: 'દિવ્ય આશીષ',
@@ -109,8 +100,6 @@ export const gu: Dict = {
   familyList: {
     heading: 'લિ. સ્નેહાધિન',
     subheading: 'આપના આગમનની આતુરતાથી રાહ જોતો પરિવાર',
-    showAll: (count) => `બધા ${count} નામ જુઓ`,
-    showLess: 'ઓછું બતાવો',
     welcomers: 'લિ. સ્વાગતોત્સુક',
   },
   gallery: {
@@ -122,10 +111,13 @@ export const gu: Dict = {
     heading: 'નિમંત્રક',
     subheading: 'કોઈ પણ માહિતી માટે નિઃસંકોચ સંપર્ક કરો',
     call: (n) => `ફોન કરો: ${n}`,
+    whatsapp: 'WhatsApp કરો',
+    whatsappText: 'જય શ્રી કૃષ્ણ 🙏',
   },
   footer: {
     madeBy: (name) => `સ્નેહથી બનાવનાર: ${name}`,
     backToCard: 'કંકોતરી પર પાછા',
+    shower: 'નવદંપતી પર ફૂલ વરસાવો',
   },
   music: {
     play: 'સંગીત ચાલુ કરો',
