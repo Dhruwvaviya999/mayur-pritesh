@@ -15,7 +15,7 @@ const CREDIT_MS = 700;
 export type GoOptions = {
   /** Where the light starts from, in viewport pixels (the lamp's flame). Defaults to the centre. */
   origin?: { x: number; y: number };
-  /** Show "Made with ♥ by …" under the words, like the title card of a film. */
+  /** Show "Made with ♥ by …" at the foot of the golden screen. */
   credit?: boolean;
 };
 
@@ -95,8 +95,12 @@ function Veil({ phase, origin, credit }: { phase: Phase; origin: { x: number; y:
       <div className="veil-light absolute inset-0" />
       <div className="relative px-6 text-center text-maroon">
         <p className="veil-word font-display text-[clamp(1.9rem,8vw,3rem)] leading-[1.6]">{t.common.shubhVivah}</p>
-        {credit && <p className="veil-credit mt-1 text-[clamp(1.05rem,4.6vw,1.3rem)] font-semibold leading-[1.6]">{t.footer.madeBy(L(wedding.madeBy))}</p>}
       </div>
+      {credit && (
+        <p className="veil-credit absolute inset-x-0 bottom-[calc(2rem+var(--safe-b))] px-6 text-center text-[0.925em] leading-(--lh-body) text-maroon">
+          {t.footer.madeBy(L(wedding.madeBy))}
+        </p>
+      )}
     </div>
   );
 }

@@ -10,12 +10,13 @@ import { Reveal } from './common';
 
 /**
  * The last strip of the card: the verse of welcome, the family's "hearty welcome" in foil, a
- * button that rains marigold petals for the couples, and the way back to the cover.
+ * button that rains marigold petals for the couples, the way back to the cover and the credit.
  */
 export function Footer() {
   const { t, L, lines, lang } = useI18n();
   const go = usePageTransition();
   const [showers, setShowers] = useState(0);
+  const madeBy = L(wedding.madeBy);
 
   return (
     <footer className="band band-night footer">
@@ -48,6 +49,8 @@ export function Footer() {
             {t.footer.backToCard}
           </button>
         </Reveal>
+
+        {madeBy && <p className="mt-8 px-6 text-[0.8em] leading-(--lh-body) text-cream/60">{t.footer.madeBy(madeBy)}</p>}
       </div>
 
       {showers > 0 && <Petals key={showers} count={34} duration={3000} />}
