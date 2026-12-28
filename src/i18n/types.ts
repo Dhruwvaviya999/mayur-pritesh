@@ -152,7 +152,7 @@ export interface Dict {
     whatsappText: string;
   };
   footer: {
-    /** The maker's credit on the last line, e.g. "Made with love by Dhruw". */
+    /** The maker's credit, shown on the opening page, e.g. "Made with love by Dhruw". */
     madeBy: (name: string) => string;
     /** Footer link back to the opening card ("/"). */
     backToCard: string;

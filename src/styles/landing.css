@@ -302,6 +302,15 @@ svg[data-lit] .deepak-flame {
   opacity: 0;
 }
 
+/* the maker's credit, under the language chip */
+.land-credit {
+  margin: clamp(4px, 1vh, 10px) 0 0;
+  font-weight: 600;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: rgba(243, 220, 155, 0.9);
+}
+
 /* ---- the dusk over the courtyard ---- */
 .land-dim {
   position: absolute;
@@ -315,6 +324,12 @@ svg[data-lit] .deepak-flame {
   opacity: 0;
 }
 
+/* shorter phones: a slightly smaller lamp makes room for the credit */
+@media (max-height: 780px) {
+  .lamp-btn {
+    width: clamp(92px, 15.5vh, 170px);
+  }
+}
 /* short phones: the lamp and the language chip must stay on the first screen */
 @media (max-height: 680px) {
   .land-ganesh,

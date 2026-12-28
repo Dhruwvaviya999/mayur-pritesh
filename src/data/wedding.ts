@@ -155,7 +155,7 @@ export interface WeddingConfig {
   familyClosing: L10n;
   /** The verse and the welcome line from the card's last strip, shown in the footer. */
   farewell: { lines: L10nLines; welcome: L10n };
-  /** Who made the site: a quiet credit on the last line of the page. Leave the strings empty to hide it. */
+  /** Who made the site: a small credit on the opening page, under the language buttons. Leave the strings empty to hide it. */
   madeBy: L10n;
   gallery: string[];
   music: { src: string };

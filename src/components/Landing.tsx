@@ -88,6 +88,7 @@ export function Landing() {
   }, [lit, music, go, reduce]);
 
   const invocation = wedding.invocations[0];
+  const madeBy = L(wedding.madeBy);
   const greet = HONORIFIC.test(guest) ? t.card.dear : t.card.greeting;
 
   return (
@@ -173,6 +174,7 @@ export function Landing() {
             <span className="land-hint-sub">{t.card.openHint}</span>
           </p>
           <LanguageSwitch className="mt-1" />
+          {madeBy && <p className="land-credit">{t.footer.madeBy(madeBy)}</p>}
         </div>
       </div>
 
