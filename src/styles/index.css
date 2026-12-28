@@ -463,6 +463,11 @@
 .veil[data-phase='cover'] .veil-word {
   animation: veil-word-in var(--veil-in) ease-out both;
 }
+/* the credit follows a beat after the words, then leaves with them */
+.veil[data-phase='cover'] .veil-credit {
+  animation: veil-credit-in 0.5s ease-out calc(var(--veil-in) * 0.95) both;
+}
+.veil[data-phase='reveal'] .veil-credit,
 .veil[data-phase='reveal'] .veil-word {
   animation: veil-fade calc(var(--veil-out) * 0.55) ease-out both;
 }
@@ -477,6 +482,12 @@
 @keyframes veil-fade {
   to {
     opacity: 0;
+  }
+}
+@keyframes veil-credit-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
   }
 }
 @keyframes veil-word-in {

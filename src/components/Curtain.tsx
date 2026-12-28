@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { useReducedMotion } from 'motion/react';
 import { useNavigate } from 'react-router-dom';
+import { wedding } from '../data/wedding';
 import { useI18n } from '../i18n';
 
 type Phase = 'idle' | 'cover' | 'reveal';
@@ -8,10 +9,14 @@ type Phase = 'idle' | 'cover' | 'reveal';
 const COVER_MS = 700;
 const HOLD_MS = 140;
 const REVEAL_MS = 900;
+/** Extra time on the golden screen when it carries the maker's credit, so the line can be read. */
+const CREDIT_MS = 700;
 
 export type GoOptions = {
   /** Where the light starts from, in viewport pixels (the lamp's flame). Defaults to the centre. */
   origin?: { x: number; y: number };
+  /** Show "Made with love by …" under the words, like the title card of a film. */
+  credit?: boolean;
 };
 
 const TransitionContext = createContext<(to: string, options?: GoOptions) => void>(() => undefined);
@@ -25,6 +30,7 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
   const reduce = useReducedMotion();
   const [phase, setPhase] = useState<Phase>('idle');
   const [origin, setOrigin] = useState<{ x: number; y: number } | null>(null);
+  const [credit, setCredit] = useState(false);
   const timers = useRef<number[]>([]);
   const busy = useRef(false);
 
@@ -42,7 +48,9 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
       }
       if (busy.current) return;
       busy.current = true;
+      const withCredit = Boolean(options?.credit && wedding.madeBy.en);
       setOrigin(options?.origin ?? null);
+      setCredit(withCredit);
       setPhase('cover');
       later(() => {
         navigate(to);
@@ -55,7 +63,7 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
             busy.current = false;
           }, REVEAL_MS + 50);
         }, HOLD_MS);
-      }, COVER_MS);
+      }, COVER_MS + (withCredit ? CREDIT_MS : 0));
     },
     [navigate, reduce],
   );
@@ -63,7 +71,7 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
   return (
     <TransitionContext.Provider value={go}>
       {children}
-      <Veil phase={phase} origin={origin} />
+      <Veil phase={phase} origin={origin} credit={credit} />
     </TransitionContext.Provider>
   );
 }
@@ -72,8 +80,8 @@ export function usePageTransition() {
   return useContext(TransitionContext);
 }
 
-function Veil({ phase, origin }: { phase: Phase; origin: { x: number; y: number } | null }) {
-  const { t } = useI18n();
+function Veil({ phase, origin, credit }: { phase: Phase; origin: { x: number; y: number } | null; credit: boolean }) {
+  const { t, L } = useI18n();
   // Mounted only while it is in use: nothing to paint on an idle page.
   if (phase === 'idle') return null;
   const style = {
@@ -85,7 +93,10 @@ function Veil({ phase, origin }: { phase: Phase; origin: { x: number; y: number 
   return (
     <div aria-hidden="true" data-phase={phase} className="veil no-print pointer-events-none fixed inset-0 z-[60] grid place-items-center" style={style}>
       <div className="veil-light absolute inset-0" />
-      <p className="veil-word relative px-6 text-center font-display text-[clamp(1.9rem,8vw,3rem)] leading-[1.6] text-maroon">{t.common.shubhVivah}</p>
+      <div className="relative px-6 text-center text-maroon">
+        <p className="veil-word font-display text-[clamp(1.9rem,8vw,3rem)] leading-[1.6]">{t.common.shubhVivah}</p>
+        {credit && <p className="veil-credit mt-1 text-[clamp(1.05rem,4.6vw,1.3rem)] font-semibold leading-[1.6]">{t.footer.madeBy(L(wedding.madeBy))}</p>}
+      </div>
     </div>
   );
 }

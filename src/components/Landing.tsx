@@ -83,7 +83,7 @@ export function Landing() {
     timer.current = window.setTimeout(() => {
       const r = lampRef.current?.getBoundingClientRect();
       // The light opens from the flame, a little above the middle of the lamp.
-      go('/details', r && r.width ? { origin: { x: r.left + r.width / 2, y: r.top + r.height * 0.26 } } : undefined);
+      go('/details', { credit: true, origin: r && r.width ? { x: r.left + r.width / 2, y: r.top + r.height * 0.26 } : undefined });
     }, LIGHT_MS);
   }, [lit, music, go, reduce]);
 
