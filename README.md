@@ -5,7 +5,6 @@ A mobile-first wedding invitation (kankotri) in Gujarati, Hindi and English, fro
 - **`/`**: the welcome page: a courtyard at dusk with the wordmark, both couples, the date and an unlit brass lamp. Guests tap the lamp to light it; its light opens the invitation and the music starts.
 - **`/details`**: everything else: the letter, the two dates and countdown, the events, the family tree, mosal, blessings, venue map and contacts, with a small dock at the bottom of the screen for getting around.
 - **`/print`**: the same invitation as square pages, used to make the PDF files in `docs/` (not linked from the site).
-- **`/invite-link`**: a hidden page for the hosts to make personal links for each guest.
 
 Everything you will want to change is in **one file**: [`src/data/wedding.ts`](src/data/wedding.ts).
 
@@ -64,7 +63,7 @@ The Gujarati text in `src/data/wedding.ts` was typed from the printed card (the 
 | What | Where in `wedding.ts` | Status |
 |---|---|---|
 | Every name | the name list near the top, `couples`, `mameru` | Typed by eye from the card. Read each one once |
-| Website address (`siteUrl`) | top of `wedding` | Placeholder `https://dubariya-lagnotsav.vercel.app`. Change it after you deploy |
+| Website address (`siteUrl`) | top of `wedding` | Set to the live site, `https://mayurwedspoojaandpriteshwedskavita.vercel.app`. If it ever changes, change it here and run `pnpm build:pdf` |
 | English spelling of "ચોધરી" | `CHAUDHARI` | "Chaudhari" for now |
 | Kavita's family's present home | `couples[1].brideFamily` | The card gives only the village (Salari), so no "lives in" is shown. Add `residence` if wanted |
 | Hast Melap time | `days[1].events`, `countdownTarget` | The card says "સાંજે શુભ ચોઘડીયે". The site shows that wording; the countdown runs to 6:00 PM |
@@ -99,16 +98,18 @@ If the file is missing, the button shows as "music unavailable" and nothing else
 
 ---
 
-## 5. Personal guest links
+## 5. Guest links: wedding only, or both days
 
-Open **`/invite-link`** on the live site (for example `https://your-site.vercel.app/invite-link`). Nothing on the website links to this page.
+There are two links. Send each guest the one for the days they are invited to:
 
-1. Type the guest's name, for example `શ્રી રમેશભાઈ પટેલ`.
-2. Pick the language the card should open in.
-3. Optionally type their WhatsApp number.
-4. Press **Send on WhatsApp** (it opens WhatsApp with a ready message), or **Copy link**.
+| Link | What the guest sees |
+|---|---|
+| `https://mayurwedspoojaandpriteshwedskavita.vercel.app/` | The wedding day only (3 February): its date, programme and the hall |
+| `https://mayurwedspoojaandpriteshwedskavita.vercel.app/?days=both` | Both days, with the first day's programme and the home as a venue |
 
-The guest sees their name on the card ("સ્નેહી શ્રી રમેશભાઈ પટેલ"). Links look like `https://your-site/?guest=Ramesh%20Patel&lang=en`. You can also type such links by hand. The page keeps a short list of the names you sent, **only in your own browser**.
+Add `&lang=en` or `&lang=hi` to open in English or Hindi (`/?lang=en` on the wedding-only link). The plain link never shows the first day. This is a courtesy, not a lock: anyone who has the both-days link, or adds `?days=both` by hand, sees both days.
+
+To greet a guest by name, add `guest=` to either link: `/?guest=Ramesh%20Patel` or `/?days=both&guest=Ramesh%20Patel`.
 
 ---
 
@@ -128,7 +129,7 @@ This creates four files in `docs/`:
 | `invitation-wedding-gu.pdf`, `invitation-wedding-en.pdf` | Guests invited to the wedding day only | cover, invitation, wedding day, closing |
 | `invitation-both-days-gu.pdf`, `invitation-both-days-en.pdf` | Guests invited to both days | cover, invitation, day 1, day 2, closing |
 
-Square 21 × 21 cm pages with real, selectable text, a clickable venue address and QR codes for the website and the hall's map. Each file is well under 1 MB.
+Square 21 × 21 cm pages with real, selectable text, a clickable venue address and QR codes for the website (each PDF's code opens the matching link: wedding only, or both days) and the hall's map. Each file is well under 1 MB.
 
 **No-install fallback:** run `pnpm dev`, open http://localhost:5173/print?lang=gu in Chrome and press **Ctrl+P** (Mac: Cmd+P). Choose **Save as PDF**, set **Margins: None** and turn on **Background graphics**. Use `lang=en` for English and add `&days=wedding` for the wedding-only version.
 
@@ -156,7 +157,7 @@ The site is static files in `dist/`, so any static host works. Single-page routi
 1. Put this folder in a GitHub repository.
 2. Go to https://vercel.com, choose **Add New → Project**, and pick the repository.
 3. Vercel reads `vercel.json`: build command `pnpm build`, output folder `dist`. Press **Deploy**.
-4. Copy your address (for example `https://dubariya-lagnotsav.vercel.app`) into `siteUrl` in `wedding.ts`. Then run `pnpm build:og` (and `pnpm build:pdf`, so the QR codes in the PDFs point to the live site), commit, and push. Vercel redeploys by itself.
+4. Copy your address (for example `https://mayurwedspoojaandpriteshwedskavita.vercel.app`) into `siteUrl` in `wedding.ts`. Then run `pnpm build:og` (and `pnpm build:pdf`, so the QR codes in the PDFs point to the live site), commit, and push. Vercel redeploys by itself.
 
 Or from the terminal: `pnpm dlx vercel` (first time), then `pnpm dlx vercel --prod`.
 
@@ -191,7 +192,7 @@ After deploying, open the site on a phone, inside WhatsApp too, and check the op
 ```
 src/data/wedding.ts        all wedding details (edit this)
 src/i18n/                  fixed text in gu / hi / en
-src/pages/                 the four pages: card, details, print, invite-link
+src/pages/                 the three pages: card, details, print
 src/components/            welcome page (Landing), page transition (Curtain), countdown, details/ (sections and the dock), print/ (PDF pages)
 src/assets/svg/            hand-drawn art: regal (arch, mandala, brass lamp, scalloped edge) and ornaments (Ganesh, toran, kalash, diya…)
 src/styles/                colours and fonts (index.css), plus one CSS file per page area

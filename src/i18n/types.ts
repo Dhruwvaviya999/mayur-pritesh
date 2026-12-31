@@ -18,13 +18,6 @@ export type SectionId =
   | 'gallery'
   | 'contact';
 
-export interface InviteMessageData {
-  guest: string;
-  couple: string;
-  date: string;
-  link: string;
-}
-
 /**
  * Every UI string, in one typed shape. A key missing from gu.ts, hi.ts or en.ts
  * is a TypeScript error, so the three languages can never drift apart.
@@ -85,6 +78,8 @@ export interface Dict {
     with: string;
     /** Heading over the two big dates. */
     datesTitle: string;
+    /** The same heading over a single date (guests invited to the wedding only). */
+    dateTitle: string;
     /** Small link on each date stub: jumps to that day's programme. */
     seeDay: string;
   };
@@ -107,6 +102,8 @@ export interface Dict {
   events: {
     heading: string;
     subheading: string;
+    /** Shown instead when the guest is invited to the wedding day only. */
+    subheadingWedding: string;
     /** The tag on the Hast Melap, the ceremony the countdown runs to. */
     main: string;
     venue: string;
@@ -163,29 +160,6 @@ export interface Dict {
     play: string;
     pause: string;
     unavailable: string;
-  };
-  inviteLink: {
-    title: string;
-    intro: string;
-    guestName: string;
-    guestPlaceholder: string;
-    language: string;
-    phone: string;
-    phonePlaceholder: string;
-    link: string;
-    copy: string;
-    copied: string;
-    sendWhatsApp: string;
-    preview: string;
-    message: (d: InviteMessageData) => string;
-    hint: string;
-    needName: string;
-    recent: string;
-    clearRecent: string;
-    linkLanguage: (name: string) => string;
-    langNames: Record<Lang, string>;
-    reuse: string;
-    messagePreview: string;
   };
   print: {
     scanSite: string;

@@ -4,6 +4,7 @@ import { Ganesh, Lantern, Toran } from '../assets/svg/ornaments';
 import { Deepak, Mandala, Rings, Star } from '../assets/svg/regal';
 import { wedding } from '../data/wedding';
 import { useI18n } from '../i18n';
+import { useBothDays, withDays } from '../lib/days';
 import { readGuest } from '../lib/guest';
 import { useMusic } from '../lib/music';
 import { prefetchDetails } from '../routes';
@@ -54,6 +55,7 @@ export function Landing() {
   const go = usePageTransition();
   const reduce = useReducedMotion();
   const guest = useMemo(() => readGuest(), []);
+  const details = withDays('/details', useBothDays());
   const [lit, setLit] = useState(false);
   const lampRef = useRef<HTMLButtonElement>(null);
   const timer = useRef(0);
@@ -76,16 +78,16 @@ export function Landing() {
     music.start();
     void prefetchDetails();
     if (reduce) {
-      go('/details');
+      go(details);
       return;
     }
     setLit(true);
     timer.current = window.setTimeout(() => {
       const r = lampRef.current?.getBoundingClientRect();
       // The light opens from the flame, a little above the middle of the lamp.
-      go('/details', { credit: true, origin: r && r.width ? { x: r.left + r.width / 2, y: r.top + r.height * 0.26 } : undefined });
+      go(details, { credit: true, origin: r && r.width ? { x: r.left + r.width / 2, y: r.top + r.height * 0.26 } : undefined });
     }, LIGHT_MS);
-  }, [lit, music, go, reduce]);
+  }, [lit, music, go, reduce, details]);
 
   const invocation = wedding.invocations[0];
   const greet = HONORIFIC.test(guest) ? t.card.dear : t.card.greeting;

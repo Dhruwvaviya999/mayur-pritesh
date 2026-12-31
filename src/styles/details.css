@@ -386,6 +386,11 @@
   margin-inline: auto;
   padding-top: 10px;
 }
+/* one leaf, for guests invited to the wedding only */
+.leaves-one {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 16rem;
+}
 .leaf {
   position: relative;
   display: flex;
@@ -1279,6 +1284,8 @@
   background: var(--color-marigold);
 }
 .dock-music {
+  /* above the progress line, which passes behind the button */
+  position: relative;
   display: grid;
   place-items: center;
   width: 58px;

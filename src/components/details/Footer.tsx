@@ -4,6 +4,7 @@ import { Kalash } from '../../assets/svg/ornaments';
 import { Jhalar, Mandala, Rule } from '../../assets/svg/regal';
 import { wedding } from '../../data/wedding';
 import { useI18n } from '../../i18n';
+import { useBothDays, withDays } from '../../lib/days';
 import { usePageTransition } from '../Curtain';
 import { Petals } from '../Petals';
 import { Reveal } from './common';
@@ -15,6 +16,7 @@ import { Reveal } from './common';
 export function Footer() {
   const { t, L, lines, lang } = useI18n();
   const go = usePageTransition();
+  const both = useBothDays();
   const [showers, setShowers] = useState(0);
   const madeBy = L(wedding.madeBy);
 
@@ -44,7 +46,7 @@ export function Footer() {
             <Flower2 aria-hidden="true" className="size-[1.15em]" strokeWidth={1.8} />
             {t.footer.shower}
           </button>
-          <button type="button" className="btn btn-line !min-h-11 !text-[0.95em]" onClick={() => go('/')}>
+          <button type="button" className="btn btn-line !min-h-11 !text-[0.95em]" onClick={() => go(withDays('/', both))}>
             <ArrowLeft aria-hidden="true" className="size-[1.1em]" strokeWidth={1.8} />
             {t.footer.backToCard}
           </button>

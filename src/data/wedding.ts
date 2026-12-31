@@ -446,9 +446,9 @@ export const wedding: WeddingConfig = {
   /**
    * Public address of the site, no trailing slash. Used for share previews,
    * guest links and the QR code in the PDF.
-   * TODO(verify): change this after you deploy, then run `pnpm build:og` and `pnpm build:pdf` again.
+   * If the address ever changes, change it here and run `pnpm build:pdf` again (the QR codes use it).
    */
-  siteUrl: 'https://dubariya-lagnotsav.vercel.app',
+  siteUrl: 'https://mayurwedspoojaandpriteshwedskavita.vercel.app',
 
   couples: [
     {

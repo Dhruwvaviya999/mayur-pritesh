@@ -1,8 +1,9 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Home, MapPin, Navigation } from 'lucide-react';
 import { EventGlyph } from '../../assets/svg/eventIcons';
-import { mapsLink, wedding, type Venue } from '../../data/wedding';
+import { mapsLink, wedding, type Day, type Venue } from '../../data/wedding';
 import { useI18n } from '../../i18n';
+import { invitedDays, useBothDays } from '../../lib/days';
 import { MapEmbed } from '../MapEmbed';
 import { Band, Reveal, SectionTitle, WIDE_COL } from './common';
 import { SHOW_VENUE } from './EventsSection';
@@ -12,14 +13,14 @@ function directionsLink(v: Venue): string {
   return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(v.mapQuery)}`;
 }
 
-/** The venues in use, the wedding hall first. */
-const VENUE_IDS = (['hall', 'residence'] as const).filter((id) => wedding.days.some((d) => d.venue === id));
+/** The venues of the days the guest is invited to, the wedding hall first. */
+const venuesOf = (days: Day[]) => (['hall', 'residence'] as const).filter((id) => days.some((d) => d.venue === id));
 
 /** The jaan's way from the home to the hall, as a strip: where it starts, when, and where it arrives. */
 function JaanRoute() {
   const { t, L, eventTime } = useI18n();
   const jaan = wedding.days.flatMap((d) => d.events).find((e) => e.icon === 'aagman');
-  if (!jaan || VENUE_IDS.length < 2) return null;
+  if (!jaan) return null;
   const { residence, hall } = wedding.venues;
   return (
     <Reveal className="route">
@@ -58,37 +59,41 @@ function JaanRoute() {
 
 /**
  * Where to come: the way from the home to the hall, then a switch between the two places, each
- * with its address, the day it is used, the map and one-tap directions.
+ * with its address, the day it is used, the map and one-tap directions. Guests invited to the
+ * wedding only see just the hall.
  */
 export function VenueSection() {
   const { t, L, num, date } = useI18n();
-  const [selected, setSelected] = useState<Venue['id']>(VENUE_IDS[0] ?? 'hall');
+  const both = useBothDays();
+  const invited = useMemo(() => invitedDays(both), [both]);
+  const venueIds = useMemo(() => venuesOf(invited), [invited]);
+  const [selected, setSelected] = useState<Venue['id']>(venueIds[0] ?? 'hall');
 
   // A tap on a day's venue (in the programme) brings that venue up here.
   useEffect(() => {
     const onShow = (e: Event) => {
       const id = (e as CustomEvent<Venue['id']>).detail;
-      if (VENUE_IDS.includes(id)) setSelected(id);
+      if (venueIds.includes(id)) setSelected(id);
     };
     window.addEventListener(SHOW_VENUE, onShow);
     return () => window.removeEventListener(SHOW_VENUE, onShow);
-  }, []);
+  }, [venueIds]);
 
   const venue = wedding.venues[selected];
-  const days = wedding.days.map((d, i) => ({ d, i })).filter(({ d }) => d.venue === selected);
+  const days = invited.map((d, i) => ({ d, i })).filter(({ d }) => d.venue === selected);
 
   return (
     <Band id="venue" tone="wine" from="paper">
       <SectionTitle id="venue" tone="wine" title={t.venue.heading} subtitle={t.venue.subheading} />
       <div className={WIDE_COL}>
-        <JaanRoute />
+        {venueIds.length > 1 && <JaanRoute />}
 
-        {VENUE_IDS.length > 1 && (
+        {venueIds.length > 1 && (
           <Reveal className="mt-10 flex justify-center">
             <div role="group" aria-label={t.venue.heading} className="seg">
-              {VENUE_IDS.map((id) => {
+              {venueIds.map((id) => {
                 const v = wedding.venues[id];
-                const dayNo = wedding.days.findIndex((d) => d.venue === id);
+                const dayNo = invited.findIndex((d) => d.venue === id);
                 return (
                   <button key={id} type="button" aria-pressed={id === selected} onClick={() => setSelected(id)} className="seg-btn">
                     <span className="block text-[0.8em] opacity-80">{t.common.dayN(num(dayNo + 1))}</span>
@@ -111,7 +116,8 @@ export function VenueSection() {
             <ul className="mt-3 space-y-1 border-t border-paper-3 pt-3 text-[0.95em] text-ink-soft">
               {days.map(({ d, i }) => (
                 <li key={d.id}>
-                  <span className="font-semibold text-gold-deep">{t.common.dayN(num(i + 1))}:</span> {L(d.title)}, {date(d.date, 'long')}
+                  {invited.length > 1 && <span className="font-semibold text-gold-deep">{t.common.dayN(num(i + 1))}: </span>}
+                  {L(d.title)}, {date(d.date, 'long')}
                 </li>
               ))}
             </ul>

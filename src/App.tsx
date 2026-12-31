@@ -5,7 +5,7 @@ import { TransitionProvider } from './components/Curtain';
 import { I18nProvider } from './i18n';
 import { MusicProvider } from './lib/music';
 import CardPage from './pages/CardPage';
-import { DetailsPage, InviteLinkPage, PrintPage } from './routes';
+import { DetailsPage, PrintPage } from './routes';
 
 function PageFallback() {
   return (
@@ -30,7 +30,6 @@ export default function App() {
                     <Route path="/" element={<CardPage />} />
                     <Route path="/details" element={<DetailsPage />} />
                     <Route path="/print" element={<PrintPage />} />
-                    <Route path="/invite-link" element={<InviteLinkPage />} />
                     <Route path="*" element={<Navigate to="/" replace />} />
                   </Routes>
                 </Suspense>

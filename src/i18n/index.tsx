@@ -49,16 +49,13 @@ export function makeFormat(lang: Lang) {
 
   const timeRange = (from: string, to: string): string => t.common.timeRange(time(from), time(to));
 
-  const withPrefix = (p: { prefix: L10n; name: L10n }) => [L(p.prefix), L(p.name)].filter(Boolean).join(' ');
-  /** "ચિ. મયુર અને ચિ. પૂજા, ચિ. પ્રિતેશ અને ચિ. કવિતા": every couple, for messages. */
-  const coupleText = (): string => wedding.couples.map((c) => `${withPrefix(c.groom)} ${L(AND)} ${withPrefix(c.bride)}`).join(', ');
   /** "મયુર અને પૂજા · પ્રિતેશ અને કવિતા" without honorifics, for titles. */
   const coupleShort = (): string => wedding.couples.map((c) => `${L(c.groom.name)} ${L(AND)} ${L(c.bride.name)}`).join(' · ');
   /** The clock time of an event, or the card's own wording when it gives no hour. */
   const eventTime = (e: { time: string; endTime?: string; timeText?: L10n }): string =>
     e.timeText ? L(e.timeText) : e.endTime ? timeRange(e.time, e.endTime) : time(e.time);
 
-  return { lang, t, L, lines, num, date, time, timeRange, eventTime, coupleText, coupleShort };
+  return { lang, t, L, lines, num, date, time, timeRange, eventTime, coupleShort };
 }
 
 export type Format = ReturnType<typeof makeFormat>;

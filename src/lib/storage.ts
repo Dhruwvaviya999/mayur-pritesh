@@ -36,5 +36,4 @@ export const KEYS = {
   muted: 'dl.muted',
   opened: 'dl.opened',
   guest: 'dl.guest',
-  inviteHistory: 'dl.invites',
 } as const;

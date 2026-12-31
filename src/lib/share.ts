@@ -17,34 +17,3 @@ export function prettyPhone(n: string): string {
   const d = n.replace(/\D/g, '');
   return d.length === 10 ? `${d.slice(0, 5)} ${d.slice(5)}` : n;
 }
-
-/** Opens an external app link (WhatsApp, tel:) in a way that also works inside in-app browsers. */
-export function openExternal(url: string): void {
-  window.location.href = url;
-}
-
-/** Copies text, with a fallback for browsers without the async clipboard API. */
-export async function copyText(text: string): Promise<boolean> {
-  try {
-    if (navigator.clipboard && window.isSecureContext) {
-      await navigator.clipboard.writeText(text);
-      return true;
-    }
-  } catch {
-    /* fall through */
-  }
-  try {
-    const ta = document.createElement('textarea');
-    ta.value = text;
-    ta.setAttribute('readonly', '');
-    ta.style.position = 'fixed';
-    ta.style.opacity = '0';
-    document.body.appendChild(ta);
-    ta.select();
-    const ok = document.execCommand('copy');
-    ta.remove();
-    return ok;
-  } catch {
-    return false;
-  }
-}

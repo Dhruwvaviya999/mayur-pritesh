@@ -4,6 +4,7 @@ import { venueOf, wedding, type Day, type WeddingEvent } from '../../data/weddin
 import { scrollToSection } from '../../hooks/useScrollSpy';
 import { useI18n } from '../../i18n';
 import { downloadIcs, googleCalendarUrl, type CalendarEvent } from '../../lib/calendar';
+import { invitedDays, useBothDays } from '../../lib/days';
 import { Band, Reveal, SectionTitle, WIDE_COL } from './common';
 
 /** The ceremony the countdown runs to. */
@@ -37,7 +38,8 @@ function Ticket({ event }: { event: WeddingEvent }) {
   );
 }
 
-function DayBlock({ day, index }: { day: Day; index: number }) {
+/** `dayNo` is left out when the guest is invited to one day only. */
+function DayBlock({ day, dayNo }: { day: Day; dayNo?: number }) {
   const fmt = useI18n();
   const { t, L, num, date, eventTime, coupleShort } = fmt;
   const venue = venueOf(day);
@@ -69,7 +71,7 @@ function DayBlock({ day, index }: { day: Day; index: number }) {
           </span>
         </div>
         <div className="min-w-0">
-          <p className="day-kicker">{t.common.dayN(num(index + 1))}</p>
+          {dayNo && <p className="day-kicker">{t.common.dayN(num(dayNo))}</p>}
           <h3 id={`day-${day.id}-title`} className="day-title font-display">
             {L(day.title)}
           </h3>
@@ -116,12 +118,14 @@ function DayBlock({ day, index }: { day: Day; index: number }) {
 /** The programme: each day under its own wine header, every ritual an entry pass. */
 export function EventsSection() {
   const { t } = useI18n();
+  const days = invitedDays(useBothDays());
+  const several = days.length > 1;
   return (
     <Band id="events" tone="paper" from="wine">
-      <SectionTitle id="events" tone="paper" title={t.events.heading} subtitle={t.events.subheading} />
+      <SectionTitle id="events" tone="paper" title={t.events.heading} subtitle={several ? t.events.subheading : t.events.subheadingWedding} />
       <div className={`${WIDE_COL} space-y-14 sm:space-y-16`}>
-        {wedding.days.map((day, i) => (
-          <DayBlock key={day.id} day={day} index={i} />
+        {days.map((day, i) => (
+          <DayBlock key={day.id} day={day} dayNo={several ? i + 1 : undefined} />
         ))}
       </div>
     </Band>

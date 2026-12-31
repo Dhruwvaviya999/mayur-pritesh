@@ -10,6 +10,7 @@ import { OgImage } from '../components/print/OgImage';
 import { mapsLink, wedding, type Lang } from '../data/wedding';
 import { I18nProvider, LANGS, isLang, useI18n } from '../i18n';
 import { siteRoot } from '../lib/asset';
+import { setBothDays } from '../lib/days';
 
 /**
  * Route "/print?lang=gu|hi|en": the square pages (210 × 210 mm) for the PDF.
@@ -43,7 +44,12 @@ function PrintDocument({ weddingOnly }: { weddingOnly: boolean }) {
   const [qr, setQr] = useState<QrSet | null>(null);
   const [fonts, setFonts] = useState(false);
 
-  const siteLink = `${siteRoot(wedding.siteUrl)}/${lang === 'gu' ? '' : `?lang=${lang}`}`;
+  // The QR code opens the same invitation as the PDF: the wedding only, or both days.
+  const siteParams = new URLSearchParams();
+  if (lang !== 'gu') siteParams.set('lang', lang);
+  setBothDays(siteParams, !weddingOnly);
+  const siteQuery = siteParams.toString();
+  const siteLink = `${siteRoot(wedding.siteUrl)}/${siteQuery ? `?${siteQuery}` : ''}`;
 
   useEffect(() => {
     let alive = true;
